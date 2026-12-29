@@ -101,7 +101,7 @@ a:hover { text-decoration-thickness: 2px; }
 .ingang ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
 .ingang li::marker { color: var(--blad); }
 .ingang__meer, .ingang .knop, .ingang__binnenkort { grid-column: 1 / -1; }
-.ingang__meer summary { width: fit-content; min-height: 44px; padding: 0.6rem 0; margin-bottom: 0.25rem; color: var(--water); font-weight: 600; cursor: pointer; }
+.ingang__meer summary { width: fit-content; min-height: 44px; padding: 0.6rem 0; margin-bottom: 1rem; color: var(--water); font-weight: 600; cursor: pointer; }
 .ingang__meer summary:hover { text-decoration: underline; }
 .ingang__meer:not([open]) summary { margin-bottom: 0; }
 .ingang__meer[open] { padding-bottom: 0.5rem; }
