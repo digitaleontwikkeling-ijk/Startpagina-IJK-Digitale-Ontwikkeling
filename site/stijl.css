@@ -107,6 +107,14 @@ a:hover { text-decoration-thickness: 2px; }
 .ingang__meer[open] { padding-bottom: 0.5rem; }
 .ingang .ingang__binnenkort { min-height: 44px; padding: 0 1.1rem; display: grid; place-items: center; background: var(--wolk); border-radius: var(--radius); font-weight: 600; }
 
+/* Is één ingang uitgeklapt, dan vervagen de andere. Met de muis of het toetsenbord erop zijn ze weer scherp. */
+@media not (prefers-contrast: more) {
+  .portaal__ingangen:has(details[open]) .ingang:not(:has(details[open]), :hover, :focus-within) { opacity: 0.4; filter: blur(1.5px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ingang { transition: opacity 0.2s, filter 0.2s; }
+}
+
 /* Vanaf hier past de knop naast de uitklapregel. */
 @media (min-width: 640px) {
   .ingang { row-gap: 1rem; }
