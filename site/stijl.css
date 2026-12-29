@@ -107,7 +107,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Vanaf hier past de knop naast de uitklapregel. */
 @media (min-width: 640px) {
-  .ingang { row-gap: 0.25rem; }
+  .ingang { row-gap: 1rem; }
   .ingang__meer { grid-area: 2 / 2; }
   .ingang .knop, .ingang .ingang__binnenkort { grid-area: 2 / 2; place-self: start end; }
 }
@@ -116,7 +116,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 1160px) {
   .portaal { display: grid; grid-template-columns: 2fr 3fr; }
   .portaal__kop { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-  .portaal__binnen { max-width: 36rem; margin: 0; padding: clamp(1.5rem, 5vh, 4rem) 1.5rem; }
+  .portaal__binnen { max-width: none; margin: 0; padding: clamp(1.5rem, 5vh, 4rem) 3.5vw; }
   .portaal__ingangen { width: 100%; max-width: 56rem; margin-left: 0; min-height: 100vh; align-content: center; gap: clamp(0.75rem, 2.5vh, 2rem); padding: 1rem 2.5rem; }
 }
 /* Lage laptopschermen: iets compacter. */
@@ -124,7 +124,7 @@ a:hover { text-decoration-thickness: 2px; }
   .portaal__logo { height: 3rem; margin-bottom: 1.25rem; }
   .portaal h1 { font-size: 2rem; }
   .portaal__ondertitel { font-size: 1.125rem; }
-  .ingang { padding-block: 0.6rem; }
+  .ingang { padding-block: 0.6rem; row-gap: 0.6rem; }
   .ingang p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.2rem; }
 }
 /* Hoge schermen: ruimer, met het patroon uit het handboek (wit, 20% dekking op Lucht) onder de tekst. */
