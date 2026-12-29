@@ -17,8 +17,8 @@ IJK-huisstijl, zonder buildstap.
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
 gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je invult.
 
-**Interesse in een oplossing:** vul in `site/oplossingen.js` bij `INTERESSE_EMAIL` een e-mailadres in. Dan krijgt elke
-oplossing een knop "Ik heb interesse", die een e-mail klaarzet.
+**Interesse in een oplossing:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
+`site/oplossingen.js`.
 
 **Publiceren:** elke push naar `main` zet de map `site/` op GitHub Pages
 (https://digitaleontwikkeling-ijk.github.io/Startpagina-IJK-Digitale-Ontwikkeling/).
