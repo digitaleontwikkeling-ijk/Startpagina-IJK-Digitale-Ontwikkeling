@@ -125,7 +125,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 1160px) {
   .portaal__kop { display: flex; flex-direction: column; }
   .portaal__binnen { width: 100%; padding-bottom: 1rem; }
-  .portaal__buddy { flex: 0 1 26vh; min-height: 0; max-height: 18rem; margin-top: auto; }
+  .portaal__buddy { flex: 0 1 24vh; min-height: 0; max-height: 18rem; margin: auto 3.5vw clamp(0rem, 24vh - 132px, 7rem); }
 }
 /* Lage laptopschermen: iets compacter. */
 @media (min-width: 1160px) and (max-height: 680px) {
