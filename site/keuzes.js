@@ -2,7 +2,7 @@
 export const BEREIK = { team: "Team", afdeling: "Afdeling", ijk_breed: "IJK-breed" };
 export const STATUS = { in_behandeling: "In behandeling", niet_gestart: "Nog niet gestart", afgerond: "Afgerond" };
 export const RUBRIEK = {
-  oplossingen: "Slimme oplossingen & praktijkvoorbeelden",
+  hubbi: "HubBI automatiseringsvoorbeelden",
   ai: "AI-inspiratie",
   trainingen: "Trainingen & leren",
   uitleg: "Uitleg & instructievideo's",

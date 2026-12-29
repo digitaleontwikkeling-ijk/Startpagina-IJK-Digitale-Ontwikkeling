@@ -1,18 +1,8 @@
 {
   "inspiratie": [
     {
-      "id": "voorbeeld-1",
-      "rubriek": "oplossingen",
-      "titel": "Verslagen en actielijsten met AI",
-      "beschrijving": "Maakt van een opgenomen overleg een kort verslag met actielijst. Je controleert de tekst en deelt hem met je team.\n\nLevert op: verslagen zijn dezelfde dag klaar.",
-      "soort": "ai",
-      "gebruikt_door": "Marketing",
-      "contactpersoon": "Teamleider Marketing",
-      "fictief": true
-    },
-    {
       "id": "voorbeeld-2",
-      "rubriek": "oplossingen",
+      "rubriek": "hubbi",
       "titel": "Automatische herinnering voor contracten",
       "beschrijving": "Stuurt op tijd een bericht als een contract afloopt of verlengd moet worden.\n\nLevert op: geen gemiste einddata en minder handmatig controleren.",
       "soort": "automatisering",
@@ -21,28 +11,8 @@
       "fictief": true
     },
     {
-      "id": "voorbeeld-3",
-      "rubriek": "oplossingen",
-      "titel": "Dashboard klanttevredenheid",
-      "beschrijving": "Toont de resultaten van klantonderzoeken per team en per maand in één overzicht.\n\nLevert op: sneller zien waar het goed gaat en waar aandacht nodig is.",
-      "soort": "dashboard",
-      "gebruikt_door": "Klantenservice",
-      "contactpersoon": "Teamleider Klantenservice",
-      "fictief": true
-    },
-    {
-      "id": "voorbeeld-4",
-      "rubriek": "oplossingen",
-      "titel": "Digitaal aanvraagformulier",
-      "beschrijving": "Een herbruikbaar formulier waarmee collega's iets aanvragen. De aanvraag gaat vanzelf naar de juiste persoon ter goedkeuring.\n\nLevert op: minder e-mail en altijd inzicht in de status.",
-      "soort": "hulpmiddel",
-      "gebruikt_door": "HR",
-      "contactpersoon": "Adviseur HR",
-      "fictief": true
-    },
-    {
       "id": "voorbeeld-5",
-      "rubriek": "oplossingen",
+      "rubriek": "hubbi",
       "titel": "Rapportages automatisch verzamelen",
       "beschrijving": "Haalt elke week cijfers uit verschillende bestanden en zet ze klaar in één rapport.\n\nLevert op: minder knip- en plakwerk en minder fouten.",
       "soort": "automatisering",

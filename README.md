@@ -7,7 +7,7 @@ IJK-huisstijl, zonder buildstap.
 | --- | --- |
 | `site/index.html` | Teksten en links |
 | `site/projecten.html` | Projectenpagina; de gegevens staan in `site/projecten.json` |
-| `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken; de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
+| `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken (tegels); de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
 | `site/oplossingen.html` | Stuurt het oude adres door naar `inspiratie.html` |
 | `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten, bereik en status |
 | `site/beheer.html` | Projecten en Inspiratie & Kennis toevoegen, wijzigen en verwijderen, ook beelden |
@@ -19,7 +19,7 @@ IJK-huisstijl, zonder buildstap.
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
 gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je invult.
 
-**Interesse in een oplossing:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
+**Interesse in een automatisering:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
 `site/inspiratie.js`.
 
 **Publiceren:** elke push naar `main` zet de map `site/` op GitHub Pages

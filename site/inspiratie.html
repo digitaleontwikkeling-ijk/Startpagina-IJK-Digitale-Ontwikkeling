@@ -19,38 +19,56 @@
       </div>
     </header>
     <main id="inhoud" class="pagina__binnen" tabindex="-1">
-      <search class="zoeken">
-        <div class="veld">
-          <label for="zoek">Zoeken</label>
-          <input id="zoek" type="search" placeholder="Bijvoorbeeld Copilot, dashboard of training">
-        </div>
-        <div class="knoppen" role="group" aria-label="Kies een rubriek">
-          <button type="button" class="knop knop--licht" data-kies="" aria-pressed="true">Alles</button>
-          <button type="button" class="knop knop--licht" data-kies="oplossingen" aria-pressed="false">Slimme oplossingen &amp; praktijkvoorbeelden</button>
-          <button type="button" class="knop knop--licht" data-kies="ai" aria-pressed="false">AI-inspiratie</button>
-          <button type="button" class="knop knop--licht" data-kies="trainingen" aria-pressed="false">Trainingen &amp; leren</button>
-          <button type="button" class="knop knop--licht" data-kies="uitleg" aria-pressed="false">Uitleg &amp; instructievideo's</button>
-        </div>
-        <p id="resultaat" role="status">Laden…</p>
+      <search class="veld zoeken">
+        <label for="zoek">Zoeken in alle onderdelen</label>
+        <input id="zoek" type="search" placeholder="Bijvoorbeeld Copilot, contract of training">
       </search>
       <noscript><p>Zet JavaScript aan om de inhoud te zien.</p></noscript>
-      <section class="rubriek" id="oplossingen" aria-labelledby="kop-oplossingen">
-        <h2 id="kop-oplossingen">Slimme oplossingen &amp; praktijkvoorbeelden</h2>
-        <p class="rubriek__uitleg">Digitale oplossingen, best practices en automatiseringen die binnen IJK al worden gebruikt, bijvoorbeeld met HubBI. Zie je iets voor jouw team? Geef dan aan dat je interesse hebt. Zo voorkomen we dat afdelingen los van elkaar hetzelfde ontwikkelen.</p>
+      <p id="terug" hidden><a href="inspiratie.html"><span aria-hidden="true">←</span> Alle onderdelen</a></p>
+      <p id="resultaat" role="status"></p>
+      <ul class="inspiratie tegels" id="tegels">
+        <li>
+          <img class="inspiratie__beeld" src="tegel.svg" alt="">
+          <h2>HubBI automatiserings&shy;voorbeelden</h2>
+          <p>Voorbeelden van werk dat met HubBI automatisch gaat.</p>
+          <a class="knop" href="#hubbi">Bekijk voorbeelden <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <img class="inspiratie__beeld" src="tegel.svg" alt="">
+          <h2>AI-inspiratie</h2>
+          <p>AI-toepassingen, praktische tips en promptvoorbeelden voor je dagelijkse werk.</p>
+          <a class="knop" href="#ai">Doe inspiratie op <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <img class="inspiratie__beeld" src="tegel.svg" alt="">
+          <h2>Trainingen &amp; leren</h2>
+          <p>Trainingen, e-learnings, workshops en andere manieren om te leren.</p>
+          <a class="knop" href="#trainingen">Bekijk trainingen <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <img class="inspiratie__beeld" src="tegel.svg" alt="">
+          <h2>Uitleg &amp; instructievideo's</h2>
+          <p>Handleidingen, instructievideo's en stappenplannen voor digitale tools.</p>
+          <a class="knop" href="#uitleg">Bekijk uitleg <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+      <section class="rubriek" id="hubbi" aria-labelledby="kop-hubbi" hidden>
+        <h2 id="kop-hubbi" tabindex="-1">HubBI automatiserings&shy;voorbeelden</h2>
+        <p class="rubriek__uitleg">Voorbeelden van werk dat met HubBI automatisch gaat. Zie je een automatisering die ook iets voor jouw team is? Geef dan aan dat je interesse hebt. Zo voorkomen we dat afdelingen los van elkaar hetzelfde ontwikkelen.</p>
         <div class="rubriek__inhoud"></div>
       </section>
-      <section class="rubriek" id="ai" aria-labelledby="kop-ai">
-        <h2 id="kop-ai">AI-inspiratie</h2>
-        <p class="rubriek__uitleg">Inspirerende AI-toepassingen, praktische tips en promptvoorbeelden voor je dagelijkse werk.</p>
+      <section class="rubriek" id="ai" aria-labelledby="kop-ai" hidden>
+        <h2 id="kop-ai" tabindex="-1">AI-inspiratie</h2>
+        <p class="rubriek__uitleg">AI-toepassingen, praktische tips en promptvoorbeelden voor je dagelijkse werk.</p>
         <div class="rubriek__inhoud"></div>
       </section>
-      <section class="rubriek" id="trainingen" aria-labelledby="kop-trainingen">
-        <h2 id="kop-trainingen">Trainingen &amp; leren</h2>
+      <section class="rubriek" id="trainingen" aria-labelledby="kop-trainingen" hidden>
+        <h2 id="kop-trainingen" tabindex="-1">Trainingen &amp; leren</h2>
         <p class="rubriek__uitleg">Trainingen, e-learnings, workshops en andere manieren om te leren.</p>
         <div class="rubriek__inhoud"></div>
       </section>
-      <section class="rubriek" id="uitleg" aria-labelledby="kop-uitleg">
-        <h2 id="kop-uitleg">Uitleg &amp; instructievideo's</h2>
+      <section class="rubriek" id="uitleg" aria-labelledby="kop-uitleg" hidden>
+        <h2 id="kop-uitleg" tabindex="-1">Uitleg &amp; instructievideo's</h2>
         <p class="rubriek__uitleg">Handleidingen, instructievideo's en stappenplannen voor digitale tools.</p>
         <div class="rubriek__inhoud"></div>
       </section>
