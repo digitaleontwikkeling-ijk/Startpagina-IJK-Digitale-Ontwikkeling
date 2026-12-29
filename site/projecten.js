@@ -12,6 +12,7 @@ function kaart(p) {
   ];
   return el("li", { className: "project" },
     el("h3", { textContent: p.titel }),
+    ...(p.fictief ? [el("p", { className: "project__voorbeeld", textContent: "Fictief voorbeeld" })] : []),
     el("p", { className: "project__tekst", textContent: p.beschrijving }),
     el("dl", {}, ...gegevens.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })))),
   );

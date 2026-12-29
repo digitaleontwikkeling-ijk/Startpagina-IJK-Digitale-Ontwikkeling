@@ -1,3 +1,74 @@
 {
-  "projecten": []
+  "projecten": [
+    {
+      "id": "voorbeeld-1",
+      "titel": "Slimme samenvatting van klantvragen",
+      "beschrijving": "Een AI-assistent vat binnenkomende klantvragen samen en stelt een antwoord voor. De medewerker controleert en verstuurt.\n\nDoel: klanten sneller helpen en minder tijd kwijt zijn aan zoeken.",
+      "bereik": "afdeling",
+      "eigenaar_business": "Teamleider Klantenservice",
+      "eigenaar_do": "Adviseur AI",
+      "status": "in_behandeling",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-2",
+      "titel": "Digitale onboarding nieuwe collega's",
+      "beschrijving": "Nieuwe collega's vinden al hun taken, documenten en contactpersonen op één plek. Accounts en middelen worden automatisch aangevraagd.\n\nDoel: iedereen kan vanaf de eerste dag aan de slag.",
+      "bereik": "ijk_breed",
+      "eigenaar_business": "Manager HR",
+      "eigenaar_do": "Projectleider digitalisering",
+      "status": "in_behandeling",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-3",
+      "titel": "Dashboard projectvoortgang",
+      "beschrijving": "Eén actueel overzicht van planning, uren en budget per klantproject, in plaats van losse Excel-bestanden.\n\nDoel: eerder bijsturen en minder handwerk bij rapportages.",
+      "bereik": "afdeling",
+      "eigenaar_business": "Manager Consultancy",
+      "eigenaar_do": "Data-analist",
+      "status": "in_behandeling",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-4",
+      "titel": "Kennisbank met slimme zoekfunctie",
+      "beschrijving": "Collega's stellen een vraag in gewone taal en krijgen een antwoord met verwijzing naar de bron.\n\nDoel: kennis sneller vinden en beter delen.",
+      "bereik": "ijk_breed",
+      "eigenaar_business": "Kennismanager",
+      "eigenaar_do": "Adviseur AI",
+      "status": "niet_gestart",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-5",
+      "titel": "Automatische controle van facturen",
+      "beschrijving": "Inkoopfacturen worden automatisch vergeleken met de bestelling. Alleen afwijkingen gaan nog langs een medewerker.\n\nDoel: minder fouten en een kortere doorlooptijd.",
+      "bereik": "team",
+      "eigenaar_business": "Teamleider Finance",
+      "eigenaar_do": "Specialist automatisering",
+      "status": "niet_gestart",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-6",
+      "titel": "Vergaderverslagen in een paar minuten",
+      "beschrijving": "Het team laat verslagen en actielijsten van overleggen maken met AI en controleert ze daarna zelf.\n\nResultaat: verslagen zijn dezelfde dag klaar en acties raken niet meer kwijt.",
+      "bereik": "team",
+      "eigenaar_business": "Teamleider Marketing",
+      "eigenaar_do": "Adviseur AI",
+      "status": "afgerond",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-7",
+      "titel": "Digitaal aanvragen van verlof en middelen",
+      "beschrijving": "Papieren en gemailde aanvragen zijn vervangen door één digitaal formulier met automatische goedkeuring.\n\nResultaat: collega's zien direct wat de status van hun aanvraag is.",
+      "bereik": "ijk_breed",
+      "eigenaar_business": "Manager HR",
+      "eigenaar_do": "Specialist automatisering",
+      "status": "afgerond",
+      "fictief": true
+    }
+  ]
 }
