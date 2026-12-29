@@ -90,10 +90,11 @@ function open() {
 
 try {
   items = await laad("inspiratie");
-  // Een tegel krijgt het eerste beeld uit zijn rubriek; zonder beeld blijft het icoon staan.
+  // Een tegel met het icoon krijgt het eerste beeld uit zijn rubriek. Een tegel met een vast beeld (HubBI) houdt dat.
   for (const a of tegels.querySelectorAll("a")) {
     const eerste = items.find((i) => i.beeld && i.rubriek === a.hash.slice(1));
-    if (eerste) a.parentElement.querySelector("img").src = eerste.beeld;
+    const img = a.parentElement.querySelector('img[src="tegel.svg"]');
+    if (eerste && img) img.src = eerste.beeld;
   }
   zoek.addEventListener("input", toon);
   window.addEventListener("hashchange", open);
