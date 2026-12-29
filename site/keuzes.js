@@ -27,3 +27,9 @@ export function el(tag, kenmerken = {}, ...kinderen) {
   e.append(...kinderen);
   return e;
 }
+
+/* KPI's */
+export const NIVEAU = { activiteit: "Activiteiten", resultaat: "Directe resultaten", impact: "Organisatie-impact" };
+export const FREQUENTIE = { maand: "Per maand", kwartaal: "Per kwartaal", halfjaar: "Per halfjaar", jaar: "Per jaar" };
+export const RICHTING = { hoger: "Hoger is beter", lager: "Lager is beter" };
+export const TELLING = { som: "Optelsom van de projecten", apart: "Apart gemeten voor het hele team" };
