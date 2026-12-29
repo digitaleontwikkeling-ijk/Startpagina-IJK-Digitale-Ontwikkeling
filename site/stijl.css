@@ -86,6 +86,8 @@ a:hover { text-decoration-thickness: 2px; }
 .portaal__ondertitel { font-family: var(--font-titel); font-size: 1.25rem; line-height: 1.4; margin-bottom: 1.25rem; text-wrap: balance; }
 .portaal__intro:last-child { margin-bottom: 0; }
 
+.portaal__buddy { display: block; width: auto; height: 9rem; margin: 0 1.5rem; object-fit: contain; object-position: left bottom; }
+
 .portaal__ingangen { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; display: grid; gap: 1rem; }
 .ingang {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.25rem;
@@ -119,6 +121,12 @@ a:hover { text-decoration-thickness: 2px; }
   .portaal__binnen { max-width: none; margin: 0; padding: clamp(1.5rem, 5vh, 4rem) 3.5vw; }
   .portaal__ingangen { width: 100%; max-width: 56rem; margin-left: 0; min-height: 100vh; align-content: center; gap: clamp(0.75rem, 2.5vh, 2rem); padding: 1rem 2.5rem; }
 }
+/* Buddy vult de ruimte die onder de introductie overblijft. */
+@media (min-width: 1160px) {
+  .portaal__kop { display: flex; flex-direction: column; }
+  .portaal__binnen { width: 100%; padding-bottom: 1rem; }
+  .portaal__buddy { flex: 0 1 26rem; min-height: 0; max-height: 26rem; margin-top: auto; }
+}
 /* Lage laptopschermen: iets compacter. */
 @media (min-width: 1160px) and (max-height: 680px) {
   .portaal__logo { height: 3rem; margin-bottom: 1.25rem; }
@@ -136,3 +144,41 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 1700px) and (min-height: 860px) {
   html { font-size: 115%; }
 }
+
+/* ---------- Projecten en beheer ---------- */
+[hidden] { display: none !important; }
+.pagina__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 1.5rem; }
+.paginakop { background: var(--lucht); color: var(--wit); }
+.paginakop h1 { color: var(--wit); font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); font-weight: 400; margin: 1.5rem 0 0.5rem; }
+.paginakop p { max-width: 44rem; }
+.paginakop__terug { display: inline-flex; align-items: center; gap: 1.5rem; color: var(--wit); }
+.paginakop__terug img { height: 3rem; width: auto; }
+.paginakop :focus-visible { outline-color: var(--wit); }
+.paginavoet { border-top: 1px solid var(--rand); font-size: 0.9rem; }
+main.pagina__binnen { min-height: 50vh; }
+main.pagina__binnen:focus, h2:focus { outline: none; }
+
+.projecten { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.project { display: flex; flex-direction: column; border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.5rem; overflow-wrap: anywhere; }
+.project h3 { font-family: var(--font-titel); font-size: 1.15rem; line-height: 1.3; margin: 0 0 0.5rem; }
+.project__tekst { white-space: pre-line; }
+.project dl { margin: auto 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rand); display: grid; gap: 0.6rem 1rem; grid-template-columns: 1fr 1fr; }
+.project dt { font-size: 0.875rem; }
+.project dd { margin: 0; font-weight: 600; }
+
+.formulier { max-width: 40rem; }
+.formulier details { margin-top: 1.5rem; }
+.formulier summary { color: var(--water); font-weight: 600; cursor: pointer; }
+.veld { margin-bottom: 1.25rem; }
+.veld label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.veld input, .veld select, .veld textarea { width: 100%; font: inherit; color: var(--tekst); background: var(--wit); border: 2px solid #6b7c84; border-radius: var(--radius); padding: 0.6rem 0.75rem; }
+.veld textarea { resize: vertical; }
+button.knop { cursor: pointer; }
+.knop--licht { background: var(--wit); color: var(--lucht); }
+.knop--licht:hover { background: var(--wolk); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.melding { background: var(--wolk); border-left: 4px solid var(--water); border-radius: var(--radius); padding: 0.75rem 1rem; }
+.melding--fout { background: #fdecef; border-color: var(--avondrood); }
+.beheer__kop, .beheer__lijst li { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.beheer__lijst { list-style: none; margin: 1rem 0; padding: 0; }
+.beheer__lijst li { border-top: 1px solid var(--rand); padding: 1rem 0; overflow-wrap: anywhere; }
