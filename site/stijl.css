@@ -158,14 +158,34 @@ a:hover { text-decoration-thickness: 2px; }
 main.pagina__binnen { min-height: 50vh; }
 main.pagina__binnen:focus, h2:focus { outline: none; }
 
-.projecten { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
-.project { display: flex; flex-direction: column; border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.5rem; overflow-wrap: anywhere; }
-.project h3 { font-family: var(--font-titel); font-size: 1.15rem; line-height: 1.3; margin: 0 0 0.5rem; }
-.project__voorbeeld { align-self: flex-start; background: var(--wolk); border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.875rem; font-weight: 600; }
-.project__tekst { white-space: pre-line; }
-.project dl { margin: auto 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rand); display: grid; gap: 0.6rem 1rem; grid-template-columns: 1fr 1fr; }
-.project dt { font-size: 0.875rem; }
-.project dd { margin: 0; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.projecten { width: 100%; border-collapse: collapse; text-align: left; overflow-wrap: anywhere; }
+.projecten thead th { font-size: 0.875rem; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 2px solid var(--lucht); }
+.projecten tbody th, .projecten td { padding: 0.9rem 1rem 0.9rem 0; vertical-align: middle; }
+.projecten tbody th { width: 34%; }
+.projecten td[data-label="Bereik"], .projecten td[data-label="Status"] { overflow-wrap: normal; }
+.projecten tbody tr:not(.details):not(:first-child) > * { border-top: 1px solid var(--rand); }
+.projecten td:last-child { padding-right: 0; text-align: right; }
+.projecten .details td { text-align: left; padding: 1.25rem 1.5rem; background: var(--wolk); }
+.details p { max-width: 44rem; }
+.details p:last-child { margin-bottom: 0; }
+.details__tekst { white-space: pre-line; }
+.voorbeeld { display: inline-block; background: var(--wolk); border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.875rem; font-weight: 400; white-space: nowrap; }
+.meer { white-space: nowrap; }
+.meer::after { content: ""; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0 0 0.25rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.meer[aria-expanded="true"]::after { margin-top: 0.25rem; transform: rotate(225deg); }
+/* Smal scherm: per project onder elkaar, met de kolomnaam ervoor. */
+@media (max-width: 899px) {
+  .projecten, .projecten tbody, .projecten tr, .projecten tbody th, .projecten td { display: block; width: auto; }
+  .projecten thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .projecten tbody tr:not(.details) { padding: 1rem 0; }
+  .projecten tbody tr:not(.details):not(:first-child) { border-top: 1px solid var(--rand); }
+  .projecten tbody tr:not(.details) > * { border: 0 !important; padding: 0.15rem 0; }
+  .projecten td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; }
+  .projecten td:last-child { text-align: left; }
+  .projecten .details td { padding: 1rem; }
+  .meer { margin-top: 0.5rem; }
+}
 
 .formulier { max-width: 40rem; }
 .formulier details { margin-top: 1.5rem; }
