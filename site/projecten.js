@@ -19,7 +19,7 @@ function rijen(p, nr) {
   const details = el("tr", { id, role: "row", className: "details", hidden: true },
     el("td", { role: "cell", colSpan: KOLOMMEN.length },
       el("p", { className: "details__tekst", textContent: p.beschrijving }),
-      el("p", {}, "Eigenaar vanuit team Digitale Ontwikkeling: ", el("strong", { textContent: p.eigenaar_do })),
+      el("p", {}, "Verantwoordelijke vanuit team Digitale Ontwikkeling: ", el("strong", { textContent: p.eigenaar_do })),
     ),
   );
   const knop = el("button", { type: "button", className: "knop knop--licht meer", textContent: "Meer weten?" });
