@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Inspiratie &amp; Kennis · IJK Digitale Ontwikkeling</title>
+    <meta name="description" content="Inspiratie, praktijkvoorbeelden en hulpmiddelen om slimmer en beter te werken met technologie, data en AI.">
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="stijl.css">
+  </head>
+  <body>
+    <a class="skiplink" href="#inhoud">Naar de inhoud</a>
+    <header class="paginakop">
+      <div class="pagina__binnen">
+        <a href="./" class="paginakop__terug"><img src="ijk-logo.png" width="245" height="163" alt="IJK"> <span><span aria-hidden="true">←</span> Naar de startpagina</span></a>
+        <h1><strong>Inspiratie</strong> &amp; Kennis</h1>
+        <p>De centrale plek voor inspiratie, praktijkvoorbeelden en hulpmiddelen om slimmer en beter te werken met technologie, data en AI.</p>
+      </div>
+    </header>
+    <main id="inhoud" class="pagina__binnen" tabindex="-1">
+      <search class="zoeken">
+        <div class="veld">
+          <label for="zoek">Zoeken</label>
+          <input id="zoek" type="search" placeholder="Bijvoorbeeld Copilot, dashboard of training">
+        </div>
+        <div class="knoppen" role="group" aria-label="Kies een rubriek">
+          <button type="button" class="knop knop--licht" data-kies="" aria-pressed="true">Alles</button>
+          <button type="button" class="knop knop--licht" data-kies="oplossingen" aria-pressed="false">Slimme oplossingen &amp; praktijkvoorbeelden</button>
+          <button type="button" class="knop knop--licht" data-kies="ai" aria-pressed="false">AI-inspiratie</button>
+          <button type="button" class="knop knop--licht" data-kies="trainingen" aria-pressed="false">Trainingen &amp; leren</button>
+          <button type="button" class="knop knop--licht" data-kies="uitleg" aria-pressed="false">Uitleg &amp; instructievideo's</button>
+        </div>
+        <p id="resultaat" role="status">Laden…</p>
+      </search>
+      <noscript><p>Zet JavaScript aan om de inhoud te zien.</p></noscript>
+      <section class="rubriek" id="oplossingen" aria-labelledby="kop-oplossingen">
+        <h2 id="kop-oplossingen">Slimme oplossingen &amp; praktijkvoorbeelden</h2>
+        <p class="rubriek__uitleg">Digitale oplossingen, best practices en automatiseringen die binnen IJK al worden gebruikt, bijvoorbeeld met HubBI. Zie je iets voor jouw team? Geef dan aan dat je interesse hebt. Zo voorkomen we dat afdelingen los van elkaar hetzelfde ontwikkelen.</p>
+        <div class="rubriek__inhoud"></div>
+      </section>
+      <section class="rubriek" id="ai" aria-labelledby="kop-ai">
+        <h2 id="kop-ai">AI-inspiratie</h2>
+        <p class="rubriek__uitleg">Inspirerende AI-toepassingen, praktische tips en promptvoorbeelden voor je dagelijkse werk.</p>
+        <div class="rubriek__inhoud"></div>
+      </section>
+      <section class="rubriek" id="trainingen" aria-labelledby="kop-trainingen">
+        <h2 id="kop-trainingen">Trainingen &amp; leren</h2>
+        <p class="rubriek__uitleg">Trainingen, e-learnings, workshops en andere manieren om te leren.</p>
+        <div class="rubriek__inhoud"></div>
+      </section>
+      <section class="rubriek" id="uitleg" aria-labelledby="kop-uitleg">
+        <h2 id="kop-uitleg">Uitleg &amp; instructievideo's</h2>
+        <p class="rubriek__uitleg">Handleidingen, instructievideo's en stappenplannen voor digitale tools.</p>
+        <div class="rubriek__inhoud"></div>
+      </section>
+    </main>
+    <footer class="pagina__binnen paginavoet"><a href="beheer.html">Beheer</a></footer>
+    <script type="module" src="inspiratie.js"></script>
+  </body>
+</html>

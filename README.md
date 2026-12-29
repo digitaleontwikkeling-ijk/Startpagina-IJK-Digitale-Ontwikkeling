@@ -1,24 +1,26 @@
 # Startpagina IJK Digitale Ontwikkeling
 
-Startpagina met drie ingangen: de IJK Toolbox Coach, projecten en digitale oplossingen. Een gewone statische pagina in
+Startpagina met drie ingangen: de IJK Toolbox Coach, projecten en Inspiratie & Kennis. Een gewone statische pagina in
 IJK-huisstijl, zonder buildstap.
 
 | Bestand | Inhoud |
 | --- | --- |
 | `site/index.html` | Teksten en links |
 | `site/projecten.html` | Projectenpagina; de gegevens staan in `site/projecten.json` |
-| `site/oplossingen.html` | Digitale oplossingen; de gegevens staan in `site/oplossingen.json` |
-| `site/beheer.html` | Projecten en oplossingen toevoegen, wijzigen en verwijderen |
+| `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken; de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
+| `site/oplossingen.html` | Stuurt het oude adres door naar `inspiratie.html` |
+| `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten, bereik en status |
+| `site/beheer.html` | Projecten en Inspiratie & Kennis toevoegen, wijzigen en verwijderen, ook beelden |
 | `site/stijl.css` | Vormgeving (IJK-huisstijl) |
 
 **Bekijken:** `python3 -m http.server -d site`, en open http://localhost:8000.
 
-**Projecten en oplossingen beheren:** open `beheer.html` op de site en log in met een GitHub-toegangscode (fine-grained token) die alleen
+**Inhoud beheren:** open `beheer.html` op de site en log in met een GitHub-toegangscode (fine-grained token) die alleen
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
 gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je invult.
 
 **Interesse in een oplossing:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
-`site/oplossingen.js`.
+`site/inspiratie.js`.
 
 **Publiceren:** elke push naar `main` zet de map `site/` op GitHub Pages
 (https://digitaleontwikkeling-ijk.github.io/Startpagina-IJK-Digitale-Ontwikkeling/).

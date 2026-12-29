@@ -1,0 +1,96 @@
+{
+  "inspiratie": [
+    {
+      "id": "voorbeeld-1",
+      "rubriek": "oplossingen",
+      "titel": "Verslagen en actielijsten met AI",
+      "beschrijving": "Maakt van een opgenomen overleg een kort verslag met actielijst. Je controleert de tekst en deelt hem met je team.\n\nLevert op: verslagen zijn dezelfde dag klaar.",
+      "soort": "ai",
+      "gebruikt_door": "Marketing",
+      "contactpersoon": "Teamleider Marketing",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-2",
+      "rubriek": "oplossingen",
+      "titel": "Automatische herinnering voor contracten",
+      "beschrijving": "Stuurt op tijd een bericht als een contract afloopt of verlengd moet worden.\n\nLevert op: geen gemiste einddata en minder handmatig controleren.",
+      "soort": "automatisering",
+      "gebruikt_door": "Inkoop",
+      "contactpersoon": "Coördinator Inkoop",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-3",
+      "rubriek": "oplossingen",
+      "titel": "Dashboard klanttevredenheid",
+      "beschrijving": "Toont de resultaten van klantonderzoeken per team en per maand in één overzicht.\n\nLevert op: sneller zien waar het goed gaat en waar aandacht nodig is.",
+      "soort": "dashboard",
+      "gebruikt_door": "Klantenservice",
+      "contactpersoon": "Teamleider Klantenservice",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-4",
+      "rubriek": "oplossingen",
+      "titel": "Digitaal aanvraagformulier",
+      "beschrijving": "Een herbruikbaar formulier waarmee collega's iets aanvragen. De aanvraag gaat vanzelf naar de juiste persoon ter goedkeuring.\n\nLevert op: minder e-mail en altijd inzicht in de status.",
+      "soort": "hulpmiddel",
+      "gebruikt_door": "HR",
+      "contactpersoon": "Adviseur HR",
+      "fictief": true
+    },
+    {
+      "id": "voorbeeld-5",
+      "rubriek": "oplossingen",
+      "titel": "Rapportages automatisch verzamelen",
+      "beschrijving": "Haalt elke week cijfers uit verschillende bestanden en zet ze klaar in één rapport.\n\nLevert op: minder knip- en plakwerk en minder fouten.",
+      "soort": "automatisering",
+      "gebruikt_door": "Finance",
+      "contactpersoon": "Controller",
+      "fictief": true
+    },
+    {
+      "id": "ai-inspiratie",
+      "rubriek": "ai",
+      "titel": "AI-inspiratie",
+      "beschrijving": "Wil je ideeën opdoen voor het gebruik van AI in je werk? Bekijk de AI-inspiratiepagina op OnsDriessen.",
+      "soort": "link",
+      "link": "https://83377.afasinsite.nl/portal-insite-prs/humain-inspiratie",
+      "knoptekst": "Bekijk AI-inspiratie",
+      "beeld": "beelden/humain.webp",
+      "beeld_alt": "HUMAIN, Driessen Groep"
+    },
+    {
+      "id": "urenmikker",
+      "rubriek": "ai",
+      "titel": "Urenmikker Driessen Groep",
+      "beschrijving": "Benieuwd hoe andere bedrijven AI gebruiken? Vind hun AI-use cases in de Urenmikker.",
+      "soort": "link",
+      "link": "https://urenmikker.driessengroep.nl/",
+      "knoptekst": "Bekijk use cases",
+      "beeld": "beelden/urenmikker.webp"
+    },
+    {
+      "id": "copilot-video",
+      "rubriek": "uitleg",
+      "titel": "Video: Copilot voor Microsoft 365",
+      "beschrijving": "Een korte introductie op wat je kunt met de uitgebreide Copilot-licentie.",
+      "soort": "video",
+      "link": "https://driessen.sharepoint.com/:v:/r/sites/DigitaleprogrammasprojectenPRM-AIendataleeraanbod/Gedeelde%20documenten/Introductie%20Copilot%20voor%20MS365/Inleiding%20Copilot%20voor%20Microsoft%20365.mp4?d=w96cab684432440b79982144e240385df&csf=1&web=1&e=HJifNy",
+      "knoptekst": "Bekijk de video",
+      "beeld": "beelden/copilot.webp"
+    },
+    {
+      "id": "ai-trainingen",
+      "rubriek": "trainingen",
+      "titel": "AI-trainingen",
+      "beschrijving": "Wil je meer leren over AI? Bekijk de trainingen in de online leeromgeving van Driessen Groep.",
+      "soort": "training",
+      "link": "https://driessengroep-getresponsive.talentlms.com/plus/my/training",
+      "knoptekst": "Bekijk de trainingen",
+      "beeld": "beelden/trainingen.webp",
+      "beeld_alt": "AI & data trainingsprogramma"
+    }
+  ]
+}
