@@ -99,13 +99,13 @@ a:hover { text-decoration-thickness: 2px; }
 .ingang p:last-child { margin-bottom: 0; }
 .ingang .ingang__naam { color: var(--blad-donker); font-weight: 600; }
 .ingang ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
+.ingang .ingang__slot { margin-top: 0.75rem; }
 .ingang li::marker { color: var(--blad); }
-.ingang__meer, .ingang .knop, .ingang__binnenkort { grid-column: 1 / -1; }
+.ingang__meer, .ingang .knop { grid-column: 1 / -1; }
 .ingang__meer summary { width: fit-content; min-height: 44px; padding: 0.6rem 0; margin-bottom: 1rem; color: var(--water); font-weight: 600; cursor: pointer; }
 .ingang__meer summary:hover { text-decoration: underline; }
 .ingang__meer:not([open]) summary { margin-bottom: 0; }
 .ingang__meer[open] { padding-bottom: 0.5rem; }
-.ingang .ingang__binnenkort { min-height: 44px; padding: 0 1.1rem; display: grid; place-items: center; background: var(--wolk); border-radius: var(--radius); font-weight: 600; }
 
 /* Is één ingang uitgeklapt, dan vervagen de andere. Met de muis of het toetsenbord erop zijn ze weer scherp. */
 @media not (prefers-contrast: more) {
@@ -119,7 +119,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 640px) {
   .ingang { row-gap: 1rem; }
   .ingang__meer { grid-area: 2 / 2; }
-  .ingang .knop, .ingang .ingang__binnenkort { grid-area: 2 / 2; place-self: start end; }
+  .ingang .knop { grid-area: 2 / 2; place-self: start end; }
 }
 
 /* Breed scherm: introductie links (blijft staan), ingangen rechts onder elkaar, samen in één schermhoogte. */
@@ -167,14 +167,14 @@ main.pagina__binnen { min-height: 50vh; }
 main.pagina__binnen:focus, h2:focus { outline: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.projecten { width: 100%; border-collapse: collapse; text-align: left; overflow-wrap: anywhere; }
-.projecten thead th { font-size: 0.875rem; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 2px solid var(--lucht); }
-.projecten tbody th, .projecten td { padding: 0.9rem 1rem 0.9rem 0; vertical-align: middle; }
-.projecten tbody th { width: 34%; }
-.projecten td[data-label="Bereik"], .projecten td[data-label="Status"] { overflow-wrap: normal; }
-.projecten tbody tr:not(.details):not(:first-child) > * { border-top: 1px solid var(--rand); }
-.projecten td:last-child { padding-right: 0; text-align: right; }
-.projecten .details td { text-align: left; padding: 1.25rem 1.5rem; background: var(--wolk); }
+.overzicht { width: 100%; border-collapse: collapse; text-align: left; overflow-wrap: anywhere; }
+.overzicht thead th { font-size: 0.875rem; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 2px solid var(--lucht); }
+.overzicht tbody th, .overzicht td { padding: 0.9rem 1rem 0.9rem 0; vertical-align: middle; }
+.overzicht tbody th { width: 34%; }
+.overzicht td[data-label="Bereik"], .overzicht td[data-label="Status"], .overzicht td[data-label="Soort"] { overflow-wrap: normal; }
+.overzicht tbody tr:not(.details):not(:first-child) > * { border-top: 1px solid var(--rand); }
+.overzicht td:last-child { padding-right: 0; text-align: right; }
+.overzicht .details td { text-align: left; padding: 1.25rem 1.5rem; background: var(--wolk); }
 .details p { max-width: 44rem; }
 .details p:last-child { margin-bottom: 0; }
 .details__tekst { white-space: pre-line; }
@@ -184,14 +184,14 @@ main.pagina__binnen:focus, h2:focus { outline: none; }
 .meer[aria-expanded="true"]::after { margin-top: 0.25rem; transform: rotate(225deg); }
 /* Smal scherm: per project onder elkaar, met de kolomnaam ervoor. */
 @media (max-width: 899px) {
-  .projecten, .projecten tbody, .projecten tr, .projecten tbody th, .projecten td { display: block; width: auto; }
-  .projecten thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .projecten tbody tr:not(.details) { padding: 1rem 0; }
-  .projecten tbody tr:not(.details):not(:first-child) { border-top: 1px solid var(--rand); }
-  .projecten tbody tr:not(.details) > * { border: 0 !important; padding: 0.15rem 0; }
-  .projecten td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; }
-  .projecten td:last-child { text-align: left; }
-  .projecten .details td { padding: 1rem; }
+  .overzicht, .overzicht tbody, .overzicht tr, .overzicht tbody th, .overzicht td { display: block; width: auto; }
+  .overzicht thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .overzicht tbody tr:not(.details) { padding: 1rem 0; }
+  .overzicht tbody tr:not(.details):not(:first-child) { border-top: 1px solid var(--rand); }
+  .overzicht tbody tr:not(.details) > * { border: 0 !important; padding: 0.15rem 0; }
+  .overzicht td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; }
+  .overzicht td:last-child { text-align: left; }
+  .overzicht .details td { padding: 1rem; }
   .meer { margin-top: 0.5rem; }
 }
 
@@ -209,5 +209,5 @@ button.knop { cursor: pointer; }
 .melding { background: var(--wolk); border-left: 4px solid var(--water); border-radius: var(--radius); padding: 0.75rem 1rem; }
 .melding--fout { background: #fdecef; border-color: var(--avondrood); }
 .beheer__kop, .beheer__lijst li { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.beheer__lijst { list-style: none; margin: 1rem 0; padding: 0; }
+.beheer__lijst { list-style: none; margin: 1rem 0 2.5rem; padding: 0; }
 .beheer__lijst li { border-top: 1px solid var(--rand); padding: 1rem 0; overflow-wrap: anywhere; }

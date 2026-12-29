@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Projecten beheren · IJK Digitale Ontwikkeling</title>
-    <meta name="description" content="Beheer van het projectenoverzicht.">
+    <title>Beheer · IJK Digitale Ontwikkeling</title>
+    <meta name="description" content="Beheer van projecten en digitale oplossingen.">
     <meta name="robots" content="noindex">
     <link rel="icon" href="icon.png">
     <link rel="stylesheet" href="stijl.css">
@@ -15,7 +15,7 @@
     <header class="paginakop">
       <div class="pagina__binnen">
         <a href="./" class="paginakop__terug"><img src="ijk-logo.png" width="245" height="163" alt="IJK"> <span><span aria-hidden="true">←</span> Naar de startpagina</span></a>
-        <h1>Projecten <strong>beheren</strong></h1>
+        <h1><strong>Beheer</strong> projecten en oplossingen</h1>
       </div>
     </header>
     <main id="inhoud" class="pagina__binnen" tabindex="-1">
@@ -24,7 +24,7 @@
       <form id="inloggen" class="formulier">
         <h2>Inloggen</h2>
         <p>Log in met een GitHub-toegangscode (token) die in deze repository mag schrijven. De code blijft alleen in dit venster bewaard, tot je het sluit of ververst.</p>
-        <input type="text" name="gebruiker" value="startpagina-projecten" autocomplete="username" hidden>
+        <input type="text" name="gebruiker" value="startpagina-beheer" autocomplete="username" hidden>
         <div class="veld">
           <label for="token">Toegangscode</label>
           <input id="token" type="password" autocomplete="current-password" required>
@@ -44,46 +44,28 @@
 
       <section id="overzicht" hidden>
         <div class="beheer__kop">
-          <h2 id="overzicht-kop" tabindex="-1">Alle projecten</h2>
-          <button type="button" class="knop" id="nieuw">Nieuw project</button>
+          <h2 id="kop-projecten" tabindex="-1">Projecten</h2>
+          <button type="button" class="knop" id="nieuw-projecten">Nieuw project</button>
         </div>
-        <ul id="lijst" class="beheer__lijst"></ul>
+        <ul id="lijst-projecten" class="beheer__lijst"></ul>
+        <div class="beheer__kop">
+          <h2 id="kop-oplossingen" tabindex="-1">Digitale oplossingen</h2>
+          <button type="button" class="knop" id="nieuw-oplossingen">Nieuwe oplossing</button>
+        </div>
+        <ul id="lijst-oplossingen" class="beheer__lijst"></ul>
       </section>
 
       <form id="bewerken" class="formulier" hidden>
-        <h2 id="bewerken-kop" tabindex="-1">Nieuw project</h2>
+        <h2 id="bewerken-kop" tabindex="-1">Bewerken</h2>
         <p>Let op: alles wat je hier invult, is openbaar te lezen, ook buiten IJK.</p>
-        <div class="veld">
-          <label for="titel">Naam van het project</label>
-          <input id="titel" name="titel" type="text" maxlength="120" required>
-        </div>
-        <div class="veld">
-          <label for="beschrijving">Beschrijving</label>
-          <textarea id="beschrijving" name="beschrijving" rows="6" required></textarea>
-        </div>
-        <div class="veld">
-          <label for="bereik">Bereik</label>
-          <select id="bereik" name="bereik" required></select>
-        </div>
-        <div class="veld">
-          <label for="eigenaar_business">Eigenaar vanuit de businessteams</label>
-          <input id="eigenaar_business" name="eigenaar_business" type="text" maxlength="120" required>
-        </div>
-        <div class="veld">
-          <label for="eigenaar_do">Verantwoordelijke vanuit team Digitale Ontwikkeling</label>
-          <input id="eigenaar_do" name="eigenaar_do" type="text" maxlength="120" required>
-        </div>
-        <div class="veld">
-          <label for="status">Status</label>
-          <select id="status" name="status" required></select>
-        </div>
+        <div id="velden"></div>
         <div class="knoppen">
           <button class="knop">Opslaan en publiceren</button>
           <button type="button" class="knop knop--licht" id="annuleren">Annuleren</button>
         </div>
       </form>
     </main>
-    <footer class="pagina__binnen paginavoet"><a href="projecten.html">Bekijk de projectenpagina</a></footer>
+    <footer class="pagina__binnen paginavoet"><a href="projecten.html">Bekijk de projecten</a> · <a href="oplossingen.html">Bekijk de oplossingen</a></footer>
     <script type="module" src="beheer.js"></script>
   </body>
 </html>
