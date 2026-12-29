@@ -83,7 +83,7 @@ a:hover { text-decoration-thickness: 2px; }
 .portaal__binnen { max-width: 44rem; margin: 0 auto; padding: 2rem 1.5rem 2.5rem; }
 .portaal__logo { height: 3.5rem; width: auto; display: block; margin-bottom: 2rem; }
 .portaal h1 { color: var(--wit); font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem); font-weight: 400; line-height: 1.15; }
-.portaal__ondertitel { font-family: var(--font-titel); font-size: 1.25rem; line-height: 1.4; margin-bottom: 1.25rem; }
+.portaal__ondertitel { font-family: var(--font-titel); font-size: 1.25rem; line-height: 1.4; margin-bottom: 1.25rem; text-wrap: balance; }
 .portaal__intro:last-child { margin-bottom: 0; }
 
 .portaal__ingangen { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; display: grid; gap: 1rem; }
@@ -93,7 +93,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .ingang__icoon { width: 3.5rem; height: auto; }
 .ingang h2 { font-size: 1.25rem; margin-bottom: 0.1rem; }
-.ingang p { margin-bottom: 0.4rem; line-height: 1.5; }
+.ingang p { text-wrap: pretty; margin-bottom: 0.4rem; line-height: 1.5; }
 .ingang p:last-child { margin-bottom: 0; }
 .ingang .ingang__naam { color: var(--blad-donker); font-weight: 600; }
 .ingang ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
@@ -116,7 +116,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 1160px) {
   .portaal { display: grid; grid-template-columns: 2fr 3fr; }
   .portaal__kop { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-  .portaal__binnen { max-width: 36rem; margin-right: 0; padding: clamp(1.5rem, 5vh, 4rem) 2.5rem; }
+  .portaal__binnen { max-width: 36rem; margin: 0; padding: clamp(1.5rem, 5vh, 4rem) 1.5rem; }
   .portaal__ingangen { width: 100%; max-width: 56rem; margin-left: 0; min-height: 100vh; align-content: center; gap: clamp(0.75rem, 2.5vh, 2rem); padding: 1rem 2.5rem; }
 }
 /* Lage laptopschermen: iets compacter. */
