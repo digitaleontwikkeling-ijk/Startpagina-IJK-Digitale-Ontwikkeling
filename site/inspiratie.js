@@ -21,8 +21,10 @@ function interesse(item) {
 const beeld = (item) => (item.beeld ? [el("img", { className: "inspiratie__beeld", src: item.beeld, alt: item.beeld_alt ?? "" })] : []);
 const regel = (label, waarde) => (waarde ? [el("p", {}, `${label}: `, el("strong", { textContent: waarde }))] : []);
 
+const isLink = (adres) => /^https?:\/\//i.test(adres ?? "");
+
 function link(item) {
-  if (!/^https?:\/\//i.test(item.link ?? "")) return [];
+  if (!isLink(item.link)) return [];
   const pijl = el("span", { textContent: "→" });
   pijl.setAttribute("aria-hidden", "true");
   const a = el("a", { className: "knop", href: item.link }, `${item.knoptekst || "Bekijk"} `, pijl);
@@ -92,9 +94,12 @@ try {
   items = await laad("inspiratie");
   // Een tegel met het icoon krijgt het eerste beeld uit zijn rubriek. Een tegel met een vast beeld (HubBI) houdt dat.
   for (const a of tegels.querySelectorAll("a")) {
-    const eerste = items.find((i) => i.beeld && i.rubriek === a.hash.slice(1));
+    const inhoud = items.filter((i) => i.rubriek === a.hash.slice(1));
+    const eerste = inhoud.find((i) => i.beeld);
     const img = a.parentElement.querySelector('img[src="tegel.svg"]');
     if (eerste && img) img.src = eerste.beeld;
+    // data-direct: staat er maar één item in, dan gaat de tegel meteen naar de link daarvan.
+    if ("direct" in a.dataset && inhoud.length === 1 && isLink(inhoud[0].link)) a.href = inhoud[0].link;
   }
   zoek.addEventListener("input", toon);
   window.addEventListener("hashchange", open);
