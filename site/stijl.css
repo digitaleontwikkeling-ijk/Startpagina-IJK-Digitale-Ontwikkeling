@@ -211,3 +211,9 @@ button.knop { cursor: pointer; }
 .beheer__kop, .beheer__lijst li { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .beheer__lijst { list-style: none; margin: 1rem 0 2.5rem; padding: 0; }
 .beheer__lijst li { border-top: 1px solid var(--rand); padding: 1rem 0; overflow-wrap: anywhere; }
+
+/* Verwijzing naar AI-inspiratie op de pagina met oplossingen */
+.inspiratie { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; background: var(--wolk); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 0.5rem 0 2rem; }
+.inspiratie > div { flex: 1 1 18rem; }
+.inspiratie h2 { margin-bottom: 0.25rem; }
+.inspiratie p { margin: 0; }
