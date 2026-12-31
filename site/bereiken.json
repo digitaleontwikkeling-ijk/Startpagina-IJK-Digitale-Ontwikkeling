@@ -23,6 +23,10 @@
       "id": "outsourcing_zorg",
       "titel": "Outsourcing - Sector Zorg",
       "outsourcing": true
+    },
+    {
+      "id": "d9bea472-0c7b-44ca-b97d-4b14dd04ea6c",
+      "titel": "RAP"
     }
   ]
 }
