@@ -95,10 +95,9 @@ a:hover { text-decoration-thickness: 2px; }
   border: 1px solid var(--rand); border-radius: var(--radius); padding: 1rem 1.25rem;
 }
 .ingang__icoon { width: 3.5rem; height: auto; }
-.ingang h2 { font-size: 1.25rem; margin-bottom: 0.1rem; }
+.ingang h2 { font-size: 1.25rem; margin-bottom: 0.35rem; }
 .ingang p { text-wrap: pretty; margin-bottom: 0.4rem; line-height: 1.5; }
 .ingang p:last-child { margin-bottom: 0; }
-.ingang .ingang__naam { color: var(--blad-donker); font-weight: 600; }
 .ingang ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
 .ingang .ingang__slot { margin-top: 0.75rem; }
 .ingang li::marker { color: var(--blad); }
