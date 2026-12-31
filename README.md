@@ -10,7 +10,7 @@ IJK-huisstijl, zonder buildstap.
 | `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken (tegels); de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
 | `site/oplossingen.html` | Stuurt het oude adres door naar `inspiratie.html` |
 | `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten, bereik en status |
-| `site/beheer.html` | Projecten, Inspiratie & Kennis en KPI's beheren, met het dashboard Resultaten & Impact |
+| `site/beheer.html` | Projecten, Inspiratie & Kennis en KPI's beheren, met het KPI-overzicht |
 | `site/stijl.css` | Vormgeving (IJK-huisstijl) |
 
 **Bekijken:** `python3 -m http.server -d site`, en open http://localhost:8000.
@@ -19,12 +19,12 @@ IJK-huisstijl, zonder buildstap.
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
 gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je invult.
 
-**KPI's:** het register, de projectkoppelingen en de meetwaarden staan **niet** in deze openbare repository, maar in de
-privé-repository `Startpagina-KPI` (`kpis.json`, `koppelingen.json`, `metingen.json`). `beheer.html` leest en schrijft ze met
-dezelfde toegangscode. De beheerder van het GitHub-account maakt per persoon een toegangscode waarin ook die repository is
-geselecteerd; Contents: Read-only is genoeg om mee te kijken. Vrijgegeven meetwaarden
-komen vanzelf in `site/resultaten.json` en zo op de projectenpagina. Wijzig dat bestand niet met de hand. De rekenregels,
-ook tegen dubbeltellingen, staan in `site/kpi.js`; het dashboard staat in `site/dashboard.js` en `site/grafiek.js`.
+**KPI's:** de vier KPI's en alle cijfers staan **niet** in deze openbare repository, maar in de privé-repository
+`Startpagina-KPI` (`kpis.json`, `cijfers.json`). `beheer.html` leest en schrijft ze met dezelfde toegangscode. De beheerder
+van het GitHub-account maakt per persoon een toegangscode waarin ook die repository is geselecteerd; Contents: Read-only is
+genoeg om mee te kijken. Welke KPI's bij een project horen, volgt uit het bereik (`site/keuzes.js`). De rekenregels en het
+meetjaar (`JAAR`) staan in `site/kpi.js`, het overzicht in `site/dashboard.js` en `site/grafiek.js`. Vrijgegeven resultaten
+komen vanzelf in `site/resultaten.json` en zo op de projectenpagina. Wijzig dat bestand niet met de hand.
 
 **Interesse in een automatisering:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
 `site/inspiratie.js`.

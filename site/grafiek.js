@@ -1,6 +1,10 @@
-/** Lijngrafiek van één KPI, met nulmeting en doel als hulplijnen. De cijfers staan ook in een tabel ernaast. */
-import { eind, getal, periodeNaam } from "./kpi.js";
+/** Lijngrafiek van één KPI, opgeteld per kwartaal, met nulmeting en doel als hulplijnen. De cijfers staan ook in een tabel ernaast. */
+import { getal } from "./kpi.js";
 import { el } from "./keuzes.js";
+
+/** periode: "2027-Q1" */
+const eind = (periode) => Number(periode.slice(0, 4)) * 4 + Number(periode.at(-1));
+const periodeNaam = (periode) => `${periode.at(-1)}e kwartaal ${periode.slice(0, 4)}`;
 
 const B = 360, H = 170, L = 48, R = 12, T = 20, O = 24;
 

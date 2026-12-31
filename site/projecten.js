@@ -1,5 +1,5 @@
 import { BEREIK, STATUS, el } from "./keuzes.js";
-import { getal, periodeNaam, verschil } from "./kpi.js";
+import { getal } from "./kpi.js";
 import { laad, tabel } from "./overzicht.js";
 
 const volgorde = Object.keys(STATUS);
@@ -10,9 +10,8 @@ function resultatenVan(project, resultaten) {
   const eigen = resultaten.filter((r) => r.project === project.id);
   return el("div", { className: "resultaten" }, el("h2", { textContent: "Resultaten" }),
     ...(eigen.length ? eigen.map((r) => el("div", {},
-      el("p", {}, `${r.titel}: `, el("strong", { textContent: getal(r.waarde, r.eenheid) }), ` (${periodeNaam(r.periode)})`,
-        ...(r.nulmeting === undefined ? [] : [el("br"), `Nulmeting: ${getal(r.nulmeting, r.eenheid)}, verschil: ${verschil(r.waarde, r.nulmeting, r.eenheid)}`])),
-      ...(r.toelichting ? [el("p", { className: "details__tekst", textContent: r.toelichting })] : []),
+      el("p", {}, `${r.titel}: `, el("strong", { textContent: getal(r.waarde, r.eenheid) }), ` (${r.periode})`,
+        ...(r.nulmeting === undefined ? [] : [el("br"), `Nulmeting ${r.nulmeting_jaar}: ${getal(r.nulmeting, r.eenheid)}`])),
     )) : [el("p", { textContent: "Er zijn nog geen resultaten gepubliceerd." })]));
 }
 

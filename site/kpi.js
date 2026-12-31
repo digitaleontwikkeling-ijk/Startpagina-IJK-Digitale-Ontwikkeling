@@ -1,110 +1,76 @@
 /**
- * Rekenregels voor KPI's, zonder schermcode.
+ * Rekenregels voor de KPI's, zonder schermcode.
  *
- * Drie platte lijsten, zodat een koppeling met bijvoorbeeld Power BI ze later direct kan lezen of vullen:
- *   kpis         de definitie, met nulmeting en doel voor Team DO als geheel
- *   koppelingen  KPI × project, met nulmeting, doel en bijdrage van dat project
- *   metingen     één waarde per KPI, project en periode; zonder project geldt de waarde voor Team DO als geheel
- *
- * Geen dubbeltellingen: per KPI ligt vast of het teamresultaat de optelsom van de projecten is ("som") of apart wordt
- * gemeten ("apart"). De twee worden nooit gemengd.
+ *   kpis     de vaste KPI's; `meting` bepaalt hoe het teamresultaat ontstaat:
+ *              afgerond   telt de projecten met status Afgerond
+ *              projecten  optelsom van wat er per project is ingevuld
+ *              los        één waarde voor heel IJK, los van projecten
+ *              per_fte    alleen projecten voor Outsourcing: alle soorten verwerkingen (`posten`) samen, gedeeld door het aantal FTE
+ *   cijfers  één platte rij per jaar, project en post, met nulmeting, doel en q1 tot en met q4. Zonder project geldt de
+ *            rij voor IJK als geheel. Zo kan bijvoorbeeld Power BI de lijst later direct lezen.
  */
-const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
-const DELEN = {
-  maand: MAANDEN.map((_, i) => `-${String(i + 1).padStart(2, "0")}`),
-  kwartaal: ["-Q1", "-Q2", "-Q3", "-Q4"],
-  halfjaar: ["-H1", "-H2"],
-  jaar: [""],
-};
+import { isOutsourcing } from "./keuzes.js";
 
-/** Laatste maand van een periode, als doorlopend getal: om te sorteren en voor de tijdas. */
-export function eind(periode) {
-  const [jaar, deel = "12"] = periode.split("-");
-  const maand = deel[0] === "Q" ? deel[1] * 3 : deel[0] === "H" ? deel[1] * 6 : Number(deel);
-  return jaar * 12 + maand - 1;
+/** Het jaar waarin we meten. De nulmeting is het jaar ervoor. */
+export const JAAR = 2027;
+export const KWARTALEN = ["q1", "q2", "q3", "q4"];
+export const KOLOMMEN = { nulmeting: `Nulmeting ${JAAR - 1}`, doel: `Doel ${JAAR}`, ...Object.fromEntries(KWARTALEN.map((k) => [k, `${k[1]}e kwartaal ${JAAR}`])) };
+
+export const getal = (waarde, eenheid = "") => `${waarde.toLocaleString("nl-NL", { maximumFractionDigits: 2 })} ${eenheid}`.trim();
+
+export const rij = (cijfers, project, post) => cijfers.find((r) => r.jaar === JAAR && r.project === project && r.post === post) ?? {};
+
+/** Hoort deze KPI bij dit project? Dat volgt uit het bereik; koppelen is niet nodig. */
+export const hoortBij = (kpi, project) => kpi.meting === "projecten" || (kpi.meting === "per_fte" && isOutsourcing(project.bereik));
+
+const som = (waarden) => (waarden.length ? waarden.reduce((a, b) => a + b, 0) : undefined);
+const ingevuld = (waarden) => waarden.filter((v) => v !== undefined);
+
+/** De waarde van één kolom: { waarde, gemeten, verwacht } (aantal projecten). */
+function kolom(kpi, projecten, cijfers, k) {
+  if (kpi.meting === "projecten") {
+    const waarden = ingevuld(projecten.map((p) => rij(cijfers, p.id, kpi.id)[k]));
+    return { waarde: som(waarden), gemeten: waarden.length, verwacht: projecten.length };
+  }
+  if (kpi.meting === "per_fte") {
+    // Een project telt pas mee als het aantal FTE bekend is. Samen delen, zodat een groot team zwaarder telt dan een klein team.
+    const paren = projecten.map((p) => [som(ingevuld(kpi.posten.map((x) => rij(cijfers, p.id, x.id)[k]))), rij(cijfers, p.id, "fte")[k]]).filter(([aantal, fte]) => aantal !== undefined && fte > 0);
+    return { waarde: paren.length ? som(paren.map(([a]) => a)) / som(paren.map(([, fte]) => fte)) : undefined, gemeten: paren.length, verwacht: projecten.length };
+  }
+  return { waarde: rij(cijfers, undefined, kpi.id)[k] };
 }
-
-export function periodeNaam(periode) {
-  const [jaar, deel] = periode.split("-");
-  if (!deel) return jaar;
-  if (deel[0] === "Q") return `${deel[1]}e kwartaal ${jaar}`;
-  if (deel[0] === "H") return `${deel[1]}e halfjaar ${jaar}`;
-  return `${MAANDEN[deel - 1]} ${jaar}`;
-}
-
-/** Perioden om uit te kiezen, nieuwste eerst: van drie jaar terug tot en met de lopende periode. */
-export function perioden(frequentie, nu = new Date()) {
-  const delen = DELEN[frequentie];
-  const lengte = 12 / delen.length;
-  const grens = nu.getFullYear() * 12 + nu.getMonth() + lengte; // de lopende periode is begonnen, maar nog niet voorbij
-  return [0, 1, 2, 3].flatMap((terug) => delen.map((d) => `${nu.getFullYear() - terug}${d}`).reverse()).filter((p) => eind(p) < grens);
-}
-
-export function getal(waarde, eenheid = "") {
-  const n = waarde.toLocaleString("nl-NL", { maximumFractionDigits: 2 });
-  if (eenheid === "%") return `${n}%`;
-  if (eenheid.startsWith("€")) return `€ ${n}${eenheid.slice(1)}`;
-  return `${n} ${eenheid}`.trim();
-}
-
-/** Het verschil tussen twee percentages is in procentpunten. */
-export const verschil = (waarde, nulmeting, eenheid) => (waarde > nulmeting ? "+" : "") + getal(Math.round((waarde - nulmeting) * 1e6) / 1e6, eenheid === "%" ? "procentpunt" : eenheid);
-
-export const behaald = (waarde, doel, richting) => (richting === "lager" ? waarde <= doel : waarde >= doel);
-
-const opTijd = (a, b) => eind(a.periode) - eind(b.periode);
 
 /**
- * De stand van een KPI. `projecten` zijn alle bestaande projecten; `selectie` is null (Team DO als geheel) of een
- * verzameling project-id's. Geeft null als de KPI niet bij de selectie hoort.
- * reeks: [{ periode, waarde, gemeten, verwacht }] op volgorde van tijd.
+ * De stand van een KPI over de opgegeven projecten.
+ * waarde: het resultaat van dit jaar tot nu toe. reeks: hetzelfde, opgeteld per kwartaal, voor de grafiek.
  */
-export function stand(kpi, { koppelingen, metingen, projecten }, selectie = null) {
-  const bestaat = new Set(projecten.map((p) => p.id));
-  const links = koppelingen.filter((k) => k.kpi === kpi.id && bestaat.has(k.project) && (!selectie || selectie.has(k.project)));
-  const eigen = metingen.filter((m) => m.kpi === kpi.id);
-  if (selectie && !links.length) return null;
-
-  if (selectie && links.length === 1) {
-    const [k] = links;
-    return { bron: k, project: k.project, reeks: eigen.filter((m) => m.project === k.project).sort(opTijd) };
-  }
-  if (kpi.telling === "apart") {
-    return selectie
-      ? { bron: {}, reeks: [], opmerking: "Deze KPI wordt voor het hele team gemeten en telt niet op over projecten. Kies één project of bekijk de resultaten per project hieronder." }
-      : { bron: kpi, reeks: eigen.filter((m) => !m.project).sort(opTijd) };
-  }
-  const som = new Map();
-  for (const m of eigen) {
-    if (!links.some((k) => k.project === m.project)) continue;
-    const s = som.get(m.periode) ?? { periode: m.periode, waarde: 0, gemeten: 0, verwacht: links.length };
-    s.waarde += m.waarde;
-    s.gemeten += 1;
-    som.set(m.periode, s);
-  }
-  return {
-    bron: selectie ? {} : kpi,
-    reeks: [...som.values()].sort(opTijd),
-    opmerking: selectie ? `Optelsom van ${links.length} projecten. Een nulmeting en doel gelden per project of voor het hele team.` : undefined,
-  };
+export function stand(kpi, projecten, cijfers) {
+  const mee = projecten.filter((p) => hoortBij(kpi, p));
+  const [nulmeting, doel] = ["nulmeting", "doel"].map((k) => kolom(kpi, mee, cijfers, k));
+  if (kpi.meting === "afgerond") return { nulmeting, doel, waarde: projecten.filter((p) => p.status === "afgerond").length, reeks: [], ontbreekt: [] };
+  let totaal = 0;
+  const kwartalen = KWARTALEN.map((k) => ({ k, ...kolom(kpi, mee, cijfers, k) }));
+  const reeks = kwartalen.filter((x) => x.waarde !== undefined).map((x) => ({ ...x, los: x.waarde, waarde: (totaal += x.waarde) }));
+  const laatste = reeks.at(-1)?.k;
+  return { nulmeting, doel, waarde: reeks.at(-1)?.waarde, reeks, verwacht: mee.length, ontbreekt: kwartalen.filter((x) => x.waarde === undefined && x.k < (laatste ?? "")).map((x) => x.k) };
 }
 
-/** Wat er nog niet is vastgelegd bij een KPI. */
-export function ontbreekt(kpi) {
-  const velden = { definitie: "definitie", meetmethode: "meetmethode", eenheid: "eenheid", bron: "gegevensbron", frequentie: "meetfrequentie", nulmeting: "nulmeting", doel: "doelstelling" };
-  return Object.keys(velden).filter((v) => kpi[v] === undefined).map((v) => velden[v]);
+/** Totalen per soort verwerking, over alle projecten waar de KPI bij hoort. */
+export function perPost(kpi, projecten, cijfers) {
+  const mee = projecten.filter((p) => hoortBij(kpi, p));
+  const tel = (post, kolommen) => som(ingevuld(mee.flatMap((p) => kolommen.map((k) => rij(cijfers, p.id, post.id)[k]))));
+  return kpi.posten.map((post) => ({ label: post.label, nulmeting: tel(post, ["nulmeting"]), doel: tel(post, ["doel"]), waarde: tel(post, KWARTALEN) }));
 }
 
-/** De openbare resultaten: per project en KPI alleen de nieuwste meetwaarde die is vrijgegeven. */
-export function openbaar({ kpis, koppelingen, metingen }) {
-  return koppelingen.flatMap((k) => {
-    const kpi = kpis.find((x) => x.id === k.kpi);
-    const m = metingen.filter((x) => x.vrijgegeven && x.kpi === k.kpi && x.project === k.project).sort(opTijd).at(-1);
-    if (!kpi || !m) return [];
+/** De openbare resultaten: alleen van projecten waarbij de beheerder dat heeft aangevinkt. */
+export function openbaar({ kpis, projecten, cijfers }) {
+  const rond = (v) => Math.round(v * 100) / 100;
+  return projecten.filter((p) => cijfers.some((r) => r.jaar === JAAR && r.project === p.id && r.vrijgegeven)).flatMap((p) => kpis.filter((k) => hoortBij(k, p)).flatMap((kpi) => {
+    const s = stand(kpi, [p], cijfers);
+    if (s.waarde === undefined) return [];
     return [{
-      project: k.project, titel: kpi.titel, eenheid: kpi.eenheid ?? "", periode: m.periode, waarde: m.waarde,
-      ...(k.nulmeting === undefined ? {} : { nulmeting: k.nulmeting }),
-      ...(m.toelichting ? { toelichting: m.toelichting } : {}),
+      project: p.id, titel: kpi.titel, eenheid: kpi.eenheid, periode: `${JAAR}, tot en met het ${s.reeks.at(-1).k[1]}e kwartaal`, waarde: rond(s.waarde),
+      ...(s.nulmeting.waarde === undefined ? {} : { nulmeting: rond(s.nulmeting.waarde), nulmeting_jaar: JAAR - 1 }),
     }];
-  });
+  }));
 }

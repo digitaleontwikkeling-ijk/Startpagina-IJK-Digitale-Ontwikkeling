@@ -1,129 +1,81 @@
-/** Dashboard "Resultaten & Impact": alleen binnen het beheer, want de gegevens zijn besloten. */
-import { NIVEAU, TELLING, el } from "./keuzes.js";
-import { behaald, getal, periodeNaam, stand, verschil } from "./kpi.js";
+/** Het KPI-overzicht: alleen binnen het beheer, want de gegevens zijn besloten. */
+import { BEREIK, NIVEAU, STATUS, el } from "./keuzes.js";
+import { JAAR, KOLOMMEN, getal, hoortBij, perPost, stand } from "./kpi.js";
 import { grafiek } from "./grafiek.js";
-import { tabel } from "./overzicht.js";
 
-const VRAAG = { activiteit: "Wat hebben we gedaan?", resultaat: "Wat heeft het opgeleverd?", impact: "Welk effect zien we binnen IJK?" };
-const filter = { periode: "", afdeling: "", project: "", kpi: "" };
+const UITLEG = {
+  afgerond: "Telt vanzelf mee: alle projecten met de status Afgerond",
+  projecten: "Optelsom van alle projecten",
+  los: "IJK-breed, los van projecten",
+  per_fte: "Alleen projecten voor Outsourcing",
+};
+let bereik = ""; // het gekozen filter
 
 const mist = (tekst) => el("span", { className: "mist", textContent: tekst });
-const waarde = (v, eenheid, anders) => (v === undefined ? mist(anders) : getal(v, eenheid));
+const deel = ({ gemeten, verwacht }) => (gemeten < verwacht ? ` (ingevuld bij ${gemeten} van ${verwacht} projecten)` : "");
+const feit = (kol, eenheid) => (kol.waarde === undefined ? mist("Nog niet ingevuld") : getal(kol.waarde, eenheid) + deel(kol));
+const knop = (tekst, naam, onclick) => {
+  const k = el("button", { type: "button", className: "knop knop--licht", textContent: tekst, onclick });
+  k.setAttribute("aria-label", `${tekst}: ${naam}`);
+  return k;
+};
 
-function keuzelijst(id, label, alles, opties, bijKeuze) {
-  if (!opties.some(([v]) => v === filter[id])) filter[id] = ""; // bijvoorbeeld een project dat net is verwijderd
-  const select = el("select", { id: `filter-${id}` }, el("option", { value: "", textContent: alles }), ...opties.map(([value, textContent]) => el("option", { value, textContent })));
-  select.value = filter[id];
-  select.addEventListener("change", () => {
-    filter[id] = select.value;
-    bijKeuze();
-  });
-  return el("div", { className: "veld" }, el("label", { htmlFor: select.id, textContent: label }), select);
-}
-
-const inPeriode = (reeks) => reeks.filter((m) => !filter.periode || m.periode.startsWith(filter.periode));
-
-function oordeel(laatste, bron, richting) {
-  // Geen oordeel over een onvolledige optelsom.
-  if (!laatste || bron.doel === undefined || !richting || laatste.gemeten < laatste.verwacht) return [];
-  return [el("span", { className: "voorbeeld", textContent: behaald(laatste.waarde, bron.doel, richting) ? "✓ Doel behaald" : "Doel nog niet behaald" })];
-}
-
-const cijfers = (reeks, eenheid) => el("details", {}, el("summary", { textContent: "Alle cijfers" }),
-  el("ul", {}, ...[...reeks].reverse().map((p) => el("li", { textContent: `${periodeNaam(p.periode)}: ${getal(p.waarde, eenheid)}${p.verwacht ? ` (${p.gemeten} van ${p.verwacht} projecten gemeten)` : ""}` }))));
-
-function kaart(kpi, s, naamVan) {
-  const reeks = inPeriode(s.reeks);
-  const laatste = reeks.at(-1);
-  const { nulmeting, doel, doel_jaar: jaar } = s.bron;
-  const eenheid = kpi.eenheid ?? "";
-  const feiten = s.bron.id ? [
-    ["Nulmeting", waarde(nulmeting, eenheid, "Nog geen nulmeting")],
-    ["Doel", el("span", {}, waarde(doel, eenheid, "Nog geen doel vastgesteld"), doel !== undefined && jaar ? ` (${jaar})` : "")],
-    ...(laatste && nulmeting !== undefined ? [["Sinds de nulmeting", verschil(laatste.waarde, nulmeting, eenheid)]] : []),
-  ] : [];
+function kaart(kpi, { projecten, cijfers }, invullen) {
+  const s = stand(kpi, projecten, cijfers);
+  const eigen = kpi.meting === "afgerond" || kpi.meting === "los"; // nulmeting en doel gelden voor heel IJK
+  const laatste = s.reeks.at(-1);
+  // Pas een oordeel als het doel van alle projecten bekend is; anders vergelijk je met een half doel.
+  const compleet = s.waarde !== undefined && s.doel.waarde > 0 && !(s.doel.gemeten < s.doel.verwacht) && !(eigen && bereik);
   return el("li", {},
-    el("h4", { textContent: kpi.titel }),
-    el("p", { className: "kpi__bereik", textContent: s.project ? `Project: ${naamVan(s.project)}` : s.bron.id ? `Team DO als geheel · ${TELLING[kpi.telling] ?? "manier van tellen nog niet gekozen"}` : "Selectie van projecten" }),
-    el("p", { className: "kpi__waarde" }, laatste ? getal(laatste.waarde, eenheid) : mist("Nog geen meetwaarde")),
-    ...(laatste ? [el("p", { className: "kpi__bereik", textContent: periodeNaam(laatste.periode) + (laatste.gemeten < laatste.verwacht ? ` · onvolledig: ${laatste.gemeten} van ${laatste.verwacht} projecten gemeten` : "") })] : []),
-    ...oordeel(laatste, s.bron, kpi.richting),
-    ...(feiten.length ? [el("dl", {}, ...feiten.flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", {}, v)]))] : []),
-    ...(s.opmerking ? [el("p", { className: "kpi__bereik", textContent: s.opmerking })] : []),
-    ...(laatste ? [grafiek(kpi.titel, reeks, { nulmeting, doel, eenheid }), cijfers(reeks, eenheid)] : []),
+    el("h3", { textContent: kpi.titel }),
+    el("p", { className: "kpi__bereik", textContent: `${NIVEAU[kpi.niveau]} · ${UITLEG[kpi.meting]}` }),
+    el("p", { className: "kpi__waarde" }, s.waarde === undefined ? mist("Nog geen cijfers") : getal(s.waarde, kpi.eenheid)),
+    ...(laatste ? [el("p", { className: "kpi__bereik", textContent: `${JAAR}, tot en met het ${laatste.k[1]}e kwartaal${deel(laatste)}` })] : []),
+    ...(s.ontbreekt.length ? [el("p", { className: "kpi__bereik" }, mist(`Nog niet ingevuld: ${s.ontbreekt.map((k) => KOLOMMEN[k]).join(", ")}`))] : []),
+    ...(compleet ? [el("span", { className: "voorbeeld", textContent: s.waarde >= s.doel.waarde ? "✓ Doel behaald" : `${Math.floor((s.waarde / s.doel.waarde) * 100)}% van het doel` })] : []),
+    ...(eigen && bereik ? [] : [el("dl", {}, ...["nulmeting", "doel"].flatMap((k) => [el("dt", { textContent: KOLOMMEN[k] }), el("dd", {}, feit(s[k], kpi.eenheid))]))]),
+    ...(laatste ? [
+      grafiek(kpi.titel, s.reeks.map((p) => ({ ...p, periode: `${JAAR}-Q${p.k[1]}` })), { nulmeting: s.nulmeting.waarde, doel: s.doel.waarde, eenheid: kpi.eenheid }),
+      el("details", {}, el("summary", { textContent: "Cijfers per kwartaal" }), el("ul", {}, ...s.reeks.map((p) => el("li", { textContent: `${KOLOMMEN[p.k]}: ${getal(p.los, kpi.eenheid)}${deel(p)}` })))),
+    ] : []),
+    ...(kpi.posten ? [el("details", {}, el("summary", { textContent: "Per soort verwerking" }), el("ul", {}, ...perPost(kpi, projecten, cijfers).map((p) => el("li", {},
+      `${p.label}: `, ...[["nulmeting", p.nulmeting], ["doel", p.doel], [`${JAAR} tot nu toe`, p.waarde]].map(([naam, v], i) => `${i ? ", " : ""}${naam} ${v === undefined ? "–" : getal(v)}`)))))] : []),
+    ...(eigen && !bereik ? [knop("Invullen", kpi.titel, () => invullen({ kpi }))] : []),
   );
 }
 
-/** Per koppeling een rij; "Meer weten?" toont de bijdrage en de ontwikkeling. */
-function perProject(rijen) {
-  return tabel(rijen, {
-    bijschrift: "Resultaten per project",
-    eersteKolom: "Project",
-    kolommen: [
-      ["KPI", (r) => r.kpi.titel],
-      ["Nulmeting", (r) => waarde(r.koppeling.nulmeting, r.kpi.eenheid, "Ontbreekt")],
-      ["Laatste waarde", (r) => (r.laatste ? `${getal(r.laatste.waarde, r.kpi.eenheid)} (${periodeNaam(r.laatste.periode)})` : mist("Nog niet gemeten"))],
-      ["Doel", (r) => waarde(r.koppeling.doel, r.kpi.eenheid, "Niet vastgesteld")],
-    ],
-    details: (r) => [
-      ...oordeel(r.laatste, r.koppeling, r.kpi.richting),
-      ...(r.aandeel ? [el("p", { textContent: r.aandeel })] : []),
-      ...(r.reeks.length ? [el("div", { className: "details__grafiek" }, grafiek(r.kpi.titel, r.reeks, { ...r.koppeling, eenheid: r.kpi.eenheid ?? "" })), cijfers(r.reeks, r.kpi.eenheid)] : []),
-    ],
+function projectRegel(project, { kpis, cijfers }, invullen) {
+  const regels = kpis.filter((k) => hoortBij(k, project)).map((kpi) => {
+    const s = stand(kpi, [project], cijfers);
+    const delen = [["nulmeting", s.nulmeting.waarde], ["doel", s.doel.waarde], [`${JAAR} tot nu toe`, s.waarde]].filter(([, v]) => v !== undefined).map(([naam, v]) => `${naam} ${getal(v)}`);
+    return el("li", {}, `${kpi.titel}: `, delen.length ? delen.join(", ") : mist("nog niet ingevuld"));
   });
+  return el("li", {},
+    el("div", {}, el("strong", { textContent: project.titel }), el("br"), `${BEREIK[project.bereik] ?? "Bereik nog kiezen"} · ${STATUS[project.status]}`, el("ul", {}, ...regels)),
+    el("div", { className: "knoppen" }, knop("Cijfers invullen", project.titel, () => invullen({ project }))));
 }
 
-function inhoud({ projecten, kpis, koppelingen, metingen }) {
-  const data = { projecten, koppelingen, metingen };
-  const naamVan = (id) => projecten.find((p) => p.id === id)?.titel;
-  const gekozen = projecten.filter((p) => (!filter.project || p.id === filter.project) && (!filter.afdeling || p.afdeling === filter.afdeling));
-  const selectie = filter.project || filter.afdeling ? new Set(gekozen.map((p) => p.id)) : null;
-  const zichtbaar = kpis.filter((k) => !filter.kpi || k.id === filter.kpi).map((kpi) => ({ kpi, s: stand(kpi, data, selectie) })).filter(({ s }) => s);
-
-  const zonder = (test) => zichtbaar.filter(test).length;
-  const tegels = [
-    [zichtbaar.length, "KPI's in dit overzicht"],
-    [zonder(({ s }) => !inPeriode(s.reeks).length), "zonder meetwaarde"],
-    ...(selectie ? [] : [[zonder(({ kpi }) => kpi.nulmeting === undefined), "zonder nulmeting"], [zonder(({ kpi }) => kpi.doel === undefined), "zonder doel"]]),
-  ];
-
-  const rijen = zichtbaar.flatMap(({ kpi }) => koppelingen.filter((k) => k.kpi === kpi.id && gekozen.some((p) => p.id === k.project)).map((koppeling) => {
-    const reeks = inPeriode(stand(kpi, data, new Set([koppeling.project])).reeks);
-    const laatste = reeks.at(-1);
-    const team = kpi.telling === "som" && laatste && stand(kpi, data).reeks.find((p) => p.periode === laatste.periode);
-    return {
-      titel: naamVan(koppeling.project), beschrijving: koppeling.bijdrage ?? "Nog niet beschreven hoe dit project bijdraagt aan de doelstellingen van Team DO.",
-      kpi, koppeling, reeks, laatste,
-      aandeel: team && team.gemeten === team.verwacht && team.waarde > 0 && laatste.waarde >= 0 ? `Aandeel in het teamresultaat van ${periodeNaam(laatste.periode)}: ${getal((laatste.waarde / team.waarde) * 100, "%")}` : "",
-    };
-  }));
-  const los = gekozen.filter((p) => !koppelingen.some((k) => k.project === p.id));
-
-  return [
-    el("ul", { className: "tellers" }, ...tegels.map(([n, t]) => el("li", {}, el("strong", { textContent: n }), ` ${t}`))),
-    ...(zichtbaar.length ? [] : [el("p", { textContent: kpis.length ? "Geen KPI's bij deze keuze." : "Er staan nog geen KPI's in het register." })]),
-    ...Object.entries(NIVEAU).flatMap(([niveau, naam]) => {
-      const groep = zichtbaar.filter(({ kpi }) => kpi.niveau === niveau);
-      return groep.length ? [el("section", {}, el("h3", { textContent: naam }), el("p", { textContent: VRAAG[niveau] }), el("ul", { className: "kpis" }, ...groep.map(({ kpi, s }) => kaart(kpi, s, naamVan))))] : [];
-    }),
-    el("section", {}, el("h3", { textContent: "Resultaten per project" }),
-      el("p", { textContent: "De bijdrage van elk project apart. Alleen bij KPI's met “Optelsom van de projecten” vormen deze waarden samen het teamresultaat." }),
-      ...(rijen.length ? [perProject(rijen)] : [el("p", {}, mist("Nog geen projecten gekoppeld aan deze KPI's."))]),
-      ...(los.length && !filter.kpi ? [el("p", { textContent: `Nog zonder KPI: ${los.map((p) => p.titel).join(", ")}.` })] : [])),
-  ];
-}
-
-export function toonDashboard(vak, data) {
+/** invullen: functie die het invulscherm opent, met { project } of { kpi }. */
+export function toonDashboard(vak, data, invullen) {
   const resultaat = el("div");
-  const ververs = () => resultaat.replaceChildren(...inhoud(data));
-  const jaren = [...new Set(data.metingen.map((m) => m.periode.slice(0, 4)))].sort().reverse();
-  const afdelingen = [...new Set(data.projecten.map((p) => p.afdeling).filter(Boolean))].sort();
-  vak.replaceChildren(
-    el("div", { className: "filters" },
-      keuzelijst("periode", "Periode", "Alle jaren", jaren.map((j) => [j, j]), ververs),
-      keuzelijst("afdeling", "Afdeling", "Alle afdelingen", afdelingen.map((a) => [a, a]), ververs),
-      keuzelijst("project", "Project", "Team DO als geheel", data.projecten.map((p) => [p.id, p.titel]), ververs),
-      keuzelijst("kpi", "KPI", "Alle KPI's", data.kpis.map((k) => [k.id, k.titel]), ververs)),
-    resultaat);
+  const keuze = el("select", { id: "filter-bereik" }, el("option", { value: "", textContent: "Alle projecten" }), ...Object.entries(BEREIK).map(([value, textContent]) => el("option", { value, textContent })));
+  keuze.value = bereik;
+  const ververs = () => {
+    const projecten = data.projecten.filter((p) => !bereik || p.bereik === bereik);
+    const gekozen = { ...data, projecten };
+    // Bij een gekozen bereik vallen de KPI's weg die daar niet bij horen.
+    const kpis = data.kpis.filter((k) => !bereik || k.meting === "afgerond" || projecten.some((p) => hoortBij(k, p)));
+    resultaat.replaceChildren(
+      ...(projecten.some((p) => p.fictief) ? [el("p", {}, mist("Er staan nog fictieve voorbeeldprojecten in. Die tellen mee in deze cijfers."))] : []),
+      kpis.length ? el("ul", { className: "kpis" }, ...kpis.map((k) => kaart(k, gekozen, invullen))) : el("p", { textContent: "Er zijn geen KPI's gevonden." }),
+      el("h3", { textContent: "Per project" }),
+      projecten.length ? el("ul", { className: "beheer__lijst" }, ...projecten.map((p) => projectRegel(p, data, invullen))) : el("p", { textContent: "Er zijn geen projecten met dit bereik." }),
+    );
+  };
+  keuze.addEventListener("change", () => {
+    bereik = keuze.value;
+    ververs();
+  });
+  vak.replaceChildren(el("div", { className: "veld filter" }, el("label", { htmlFor: "filter-bereik", textContent: "Bereik" }), keuze), resultaat);
   ververs();
 }

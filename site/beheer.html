@@ -46,7 +46,6 @@
         <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
         <button type="button" class="knop knop--licht" data-tab="inspiratie">Inspiratie &amp; Kennis</button>
         <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
-        <button type="button" class="knop knop--licht" data-tab="dashboard">Resultaten &amp; Impact</button>
       </nav>
 
       <section id="tab-projecten" hidden>
@@ -64,17 +63,9 @@
         <ul id="lijst-inspiratie" class="beheer__lijst"></ul>
       </section>
       <section id="tab-kpis" hidden>
-        <div class="beheer__kop">
-          <h2 id="kop-kpis" tabindex="-1">KPI's</h2>
-          <button type="button" class="knop" id="nieuw-kpis">Nieuwe KPI</button>
-        </div>
-        <ul id="lijst-kpis" class="beheer__lijst"></ul>
-      </section>
-      <section id="tab-dashboard" hidden>
-        <h2 id="kop-dashboard" tabindex="-1">Resultaten &amp; Impact</h2>
+        <h2 id="kop-kpis" tabindex="-1">KPI's</h2>
         <div id="dashboard"></div>
       </section>
-      <section id="detail" hidden></section>
       <section id="kpi-dicht" hidden>
         <h2 id="kop-dicht" tabindex="-1">Geen toegang tot de KPI's</h2>
         <p>De KPI's staan in een besloten opslag: de repository <b>Startpagina-KPI</b>. Je toegangscode heeft daar geen toegang toe.</p>
@@ -83,11 +74,24 @@
 
       <form id="bewerken" class="formulier" hidden>
         <h2 id="bewerken-kop" tabindex="-1">Bewerken</h2>
-        <p id="bewerken-let-op"></p>
+        <p>Let op: alles wat je hier invult, is openbaar te lezen, ook buiten IJK.</p>
         <div id="velden"></div>
         <div class="knoppen">
-          <button class="knop" id="opslaan">Opslaan</button>
+          <button class="knop">Opslaan en publiceren</button>
           <button type="button" class="knop knop--licht" id="annuleren">Annuleren</button>
+        </div>
+      </form>
+
+      <form id="cijfers" hidden>
+        <h2 id="cijfers-kop" tabindex="-1">Cijfers</h2>
+        <p id="cijfers-uitleg"></p>
+        <div id="cijfers-velden"></div>
+        <div id="cijfers-vrij" class="veld veld--vink">
+          <label><input type="checkbox" id="vrijgegeven"> Toon de resultaten van dit project op de openbare projectpagina, met de nulmeting. Het doel blijft besloten.</label>
+        </div>
+        <div class="knoppen">
+          <button class="knop">Opslaan</button>
+          <button type="button" class="knop knop--licht" id="cijfers-annuleren">Annuleren</button>
         </div>
       </form>
     </main>
