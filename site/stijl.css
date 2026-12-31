@@ -251,7 +251,8 @@ button.knop { cursor: pointer; }
 .inspiratie summary { color: var(--water); font-weight: 600; cursor: pointer; padding: 0.5rem 0; }
 
 /* ---------- KPI's en dashboard ---------- */
-.tabs { margin-bottom: 2rem; }
+.tabs { margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 3rem; }
+.tabs p { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 600; }
 .tabs [aria-current] { background: var(--lucht); color: var(--wit); }
 .mist { color: #8a4a00; font-style: italic; } /* ontbrekende gegevens; ook altijd in woorden */
 .veld__uitleg { font-size: 0.9rem; margin: 0 0 0.35rem; }

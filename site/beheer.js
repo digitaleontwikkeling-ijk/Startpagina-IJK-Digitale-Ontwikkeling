@@ -211,7 +211,7 @@ async function uitvoeren(actie) {
 function toonScherm(tab, scherm = `tab-${tab}`) {
   for (const id of ["inloggen", "bewerken", "tab-projecten", "tab-bereiken", "tab-inspiratie", "tab-kpis", "kpi-dicht", "cijfers"]) $(id).hidden = id !== scherm;
   $("tabs").hidden = scherm === "bewerken" || scherm === "cijfers";
-  for (const knop of $("tabs").children) {
+  for (const knop of $("tabs").querySelectorAll("[data-tab]")) {
     if (knop.dataset.tab === tab) knop.setAttribute("aria-current", "page");
     else knop.removeAttribute("aria-current");
   }
@@ -433,7 +433,7 @@ $("cijfers").addEventListener("submit", (e) => {
 });
 
 for (const lijst of ["projecten", "bereiken", "inspiratie"]) $(`nieuw-${lijst}`).addEventListener("click", () => toonFormulier(lijst));
-for (const k of $("tabs").children) k.addEventListener("click", () => {
+for (const k of $("tabs").querySelectorAll("[data-tab]")) k.addEventListener("click", () => {
   meld("");
   toonTab(k.dataset.tab);
 });

@@ -42,11 +42,21 @@
         </details>
       </form>
 
-      <nav id="tabs" class="knoppen tabs" aria-label="Onderdelen van het beheer" hidden>
-        <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
-        <button type="button" class="knop knop--licht" data-tab="bereiken">Bereik</button>
-        <button type="button" class="knop knop--licht" data-tab="inspiratie">Inspiratie &amp; Kennis</button>
-        <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
+      <nav id="tabs" class="tabs" aria-label="Onderdelen van het beheer" hidden>
+        <div role="group" aria-labelledby="groep-projecten">
+          <p id="groep-projecten">Projecten en KPI's</p>
+          <div class="knoppen">
+            <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
+            <button type="button" class="knop knop--licht" data-tab="bereiken">Bereik</button>
+            <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="groep-communicatie">
+          <p id="groep-communicatie">Communicatie</p>
+          <div class="knoppen">
+            <button type="button" class="knop knop--licht" data-tab="inspiratie">Inspiratie &amp; Kennis</button>
+          </div>
+        </div>
       </nav>
 
       <section id="tab-projecten" hidden>
