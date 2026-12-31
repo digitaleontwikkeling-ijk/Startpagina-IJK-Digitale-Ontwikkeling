@@ -4,11 +4,10 @@
       "id": "voorbeeld-1",
       "titel": "Slimme samenvatting van klantvragen",
       "beschrijving": "Een AI-assistent vat binnenkomende klantvragen samen en stelt een antwoord voor. De medewerker controleert en verstuurt.\n\nDoel: klanten sneller helpen en minder tijd kwijt zijn aan zoeken.",
-      "bereik": "outsourcing",
+      "bereik": "ijk_breed",
       "eigenaar_business": "Teamleider Klantenservice",
       "eigenaar_do": "Adviseur AI",
-      "status": "in_behandeling",
-      "fictief": true
+      "status": "in_behandeling"
     },
     {
       "id": "voorbeeld-2",
