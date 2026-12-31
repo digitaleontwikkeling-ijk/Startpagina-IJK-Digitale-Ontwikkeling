@@ -10,6 +10,7 @@
 import { BEREIK, FREQUENTIE, NIVEAU, RICHTING, RUBRIEK, SOORT, STATUS, TELLING, el } from "./keuzes.js";
 import { getal, ontbreekt, openbaar, periodeNaam, perioden } from "./kpi.js";
 import { toonDashboard } from "./dashboard.js";
+import { projectVelden, veld } from "./velden.js";
 
 const API = "https://api.github.com/repos/digitaleontwikkeling-ijk/";
 const SITE = `${API}Startpagina-IJK-Digitale-Ontwikkeling/contents/site/`;
@@ -22,15 +23,7 @@ const LIJSTEN = {
   projecten: {
     naam: "Project",
     nieuw: "Nieuw project",
-    velden: [
-      { id: "titel", label: "Naam van het project" },
-      { id: "beschrijving", label: "Beschrijving", lang: true },
-      { id: "bereik", label: "Bereik", keuzes: BEREIK },
-      { id: "afdeling", label: "Afdeling", vrij: true, suggesties: () => gegevens.projecten.items.map((p) => p.afdeling) },
-      { id: "eigenaar_business", label: "Eigenaar vanuit de businessteams" },
-      { id: "eigenaar_do", label: "Verantwoordelijke vanuit team Digitale Ontwikkeling" },
-      { id: "status", label: "Status", keuzes: STATUS },
-    ],
+    velden: projectVelden(() => gegevens.projecten.items),
     kort: (p) => `${STATUS[p.status]} · ${BEREIK[p.bereik]}`,
   },
   inspiratie: {
@@ -349,29 +342,6 @@ function toonDetail(soort, id) {
   $("kop-detail").focus();
 }
 
-function veld({ id, label, uitleg, lang, keuzes, type, vink, vrij, beeld, suggesties }, item) {
-  if (beeld) return beeldveld(id, label, item[id]);
-  if (vink) return el("div", { className: "veld veld--vink" }, el("label", {}, el("input", { id, name: id, type: "checkbox", checked: Boolean(item[id]) }), ` ${label}`));
-  const opties = typeof keuzes === "function" ? keuzes(item) : keuzes;
-  const invoer = opties
-    ? el("select", {}, el("option", { value: "", textContent: "Maak een keuze" }), ...Object.entries(opties).map(([value, textContent]) => el("option", { value, textContent })))
-    : lang
-      ? el("textarea", { rows: 6 })
-      : el("input", { type: type ?? "text", ...(type === "number" ? { step: "any" } : { maxLength: type === "url" ? 2000 : 120 }) });
-  if (type === "url") Object.assign(invoer, { pattern: "https?://.+", placeholder: "https://", title: "Een adres dat begint met https://" });
-  Object.assign(invoer, { id, name: id, required: !vrij, value: id === "periode" && item[id] ? `p${item[id]}` : item[id] ?? "" });
-  const extra = [];
-  if (uitleg) {
-    extra.push(el("p", { id: `uitleg-${id}`, className: "veld__uitleg", textContent: uitleg }));
-    invoer.setAttribute("aria-describedby", `uitleg-${id}`);
-  }
-  if (suggesties) {
-    extra.push(el("datalist", { id: `suggesties-${id}` }, ...[...new Set(suggesties().filter(Boolean))].map((value) => el("option", { value }))));
-    invoer.setAttribute("list", `suggesties-${id}`);
-  }
-  return el("div", { className: "veld" }, el("label", { htmlFor: id, textContent: label + (vrij ? " (niet verplicht)" : "") }), ...extra, invoer);
-}
-
 /** Toont het huidige beeld, met de keuze om een ander te kiezen of het weg te halen. */
 function beeldveld(id, label, pad) {
   const voorbeeld = el("div");
@@ -404,7 +374,7 @@ function toonFormulier(lijst, item = {}, terug = () => toonTab(lijst)) {
   huidig = { lijst, id: item.id ?? null, velden, vast, terug };
   nieuwBeeld = null;
   meld("");
-  $("velden").replaceChildren(...velden.map((v) => veld(v, item)));
+  $("velden").replaceChildren(...velden.map((v) => (v.beeld ? beeldveld(v.id, v.label, item[v.id]) : veld(v, item))));
   const plek = lijst === "metingen" ? `: ${naamVan("koppelingen", item)}` : "";
   $("bewerken-kop").textContent = (item.id ? `${LIJSTEN[lijst].naam} wijzigen` : LIJSTEN[lijst].nieuw) + plek;
   $("bewerken-let-op").textContent = LIJSTEN[lijst].besloten

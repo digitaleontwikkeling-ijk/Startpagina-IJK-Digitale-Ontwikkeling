@@ -6,7 +6,9 @@ IJK-huisstijl, zonder buildstap.
 | Bestand | Inhoud |
 | --- | --- |
 | `site/index.html` | Teksten en links |
-| `site/projecten.html` | Projectenpagina; de gegevens staan in `site/projecten.json` |
+| `site/projecten.html` | Projectenpagina, door iedereen te bewerken (proefversie); de gegevens staan in `site/projecten.json` |
+| `site/opslag.js` | Lezen en bewaren van projecten op de projectenpagina; hier sluit straks de interne database op aan |
+| `site/velden.js` | Formuliervelden, gedeeld door de projectenpagina en het beheer |
 | `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken (tegels); de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
 | `site/oplossingen.html` | Stuurt het oude adres door naar `inspiratie.html` |
 | `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten, bereik en status |
@@ -14,6 +16,11 @@ IJK-huisstijl, zonder buildstap.
 | `site/stijl.css` | Vormgeving (IJK-huisstijl) |
 
 **Bekijken:** `python3 -m http.server -d site`, en open http://localhost:8000.
+
+**Projecten bewerken (proefversie):** iedereen kan op de projectenpagina projecten toevoegen en wijzigen. Zolang de site
+statisch en openbaar is, blijven die wijzigingen in de browser van de gebruiker en zien anderen (en het beheer) ze niet. Bij
+de interne versie wordt `site/opslag.js` gekoppeld aan de lokale database. Het inloggen, de rechten en de historie van
+wijzigingen horen dan op de server.
 
 **Inhoud beheren:** klik op de startpagina op "Inloggen als beheerder" (`beheer.html`) en log in met een GitHub-toegangscode (fine-grained token) die alleen
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
