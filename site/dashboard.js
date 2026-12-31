@@ -53,7 +53,7 @@ function kaart(kpi, data, invullen) {
   const metDoel = !(eigen && bereik);
   const open = kpi.meting === "afgerond" ? zonderKwartaal(data.projecten).length : 0;
   return el("li", {},
-    el("h3", { textContent: naamVan(kpi) }),
+    el("h4", { textContent: naamVan(kpi) }),
     el("div", { className: "kpi__kop" },
       el("p", { className: "kpi__waarde" }, ofStreep(s.waarde), " ", el("span", { className: "klein", textContent: kpi.eenheid })),
       ...(metDoel && s.procent !== undefined ? [el("p", { className: "kpi__procent", textContent: `${s.procent >= 100 ? "✓ " : ""}${s.procent}% van doel` })] : [])),
@@ -89,9 +89,11 @@ export function toonDashboard(vak, data, invullen) {
     const gekozen = { ...data, projecten };
     // Bij een gekozen bereik vallen de KPI's weg die daar niet bij horen.
     const kpis = data.kpis.filter((k) => !bereik || k.meting === "afgerond" || projecten.some((p) => hoortBij(k, p)));
+    const groep = (titel, lijst) => (lijst.length ? [el("h3", { textContent: titel }), el("ul", { className: "kpis" }, ...lijst.map((k) => kaart(k, gekozen, invullen)))] : []);
     inhoud.replaceChildren(
       ...(projecten.some((p) => p.fictief) ? [alinea("Fictieve voorbeeldprojecten tellen nog mee.", "klein")] : []),
-      kpis.length ? el("ul", { className: "kpis" }, ...kpis.map((k) => kaart(k, gekozen, invullen))) : el("p", { textContent: "Er zijn geen KPI's gevonden." }),
+      ...groep("IJK-brede KPI's", kpis.filter((k) => k.meting !== "per_fte")),
+      ...groep("Outsourcing-KPI", kpis.filter((k) => k.meting === "per_fte")),
       el("h3", { textContent: "Per project" }),
       projecten.length ? el("ul", { className: "beheer__lijst projecten__cijfers" }, ...projecten.map((p) => projectRegel(p, data, invullen))) : el("p", { textContent: "Er zijn geen projecten met dit bereik." }),
     );
