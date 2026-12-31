@@ -5,8 +5,8 @@
       "titel": "Aantal vrijgespeelde uren",
       "eenheid": "uren",
       "periode": "2027, tot en met het 4e kwartaal",
-      "waarde": 6400,
-      "nulmeting": 1000,
+      "waarde": 1100,
+      "nulmeting": 0,
       "nulmeting_jaar": 2026
     }
   ]
