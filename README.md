@@ -15,7 +15,7 @@ IJK-huisstijl, zonder buildstap.
 
 **Bekijken:** `python3 -m http.server -d site`, en open http://localhost:8000.
 
-**Inhoud beheren:** open `beheer.html` op de site en log in met een GitHub-toegangscode (fine-grained token) die alleen
+**Inhoud beheren:** klik op de startpagina op "Inloggen als beheerder" (`beheer.html`) en log in met een GitHub-toegangscode (fine-grained token) die alleen
 in deze repository mag schrijven (Contents: Read and write). Opslaan zet een commit op `main`; daarna wordt de site vanzelf
 gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je invult.
 

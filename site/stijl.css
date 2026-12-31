@@ -108,6 +108,14 @@ a:hover { text-decoration-thickness: 2px; }
 .ingang__meer:not([open]) summary { margin-bottom: 0; }
 .ingang__meer[open] { padding-bottom: 0.5rem; }
 
+/* Rechtsboven: naast het logo, op een breed scherm boven de ingangen. */
+.beheerknop { position: absolute; top: 2.35rem; right: 1.5rem; font-size: 0.875rem; padding: 0.5rem 0.75rem; }
+.beheerknop:focus-visible { outline-color: var(--wit); }
+@media (min-width: 1160px) {
+  .beheerknop { top: 1rem; right: 2.5rem; }
+  .beheerknop:focus-visible { outline-color: var(--focus); }
+}
+
 /* Is één ingang uitgeklapt, dan vervagen de andere. Met de muis of het toetsenbord erop zijn ze weer scherp. */
 @media not (prefers-contrast: more) {
   .portaal__ingangen:has(details[open]) .ingang:not(:has(details[open]), :hover, :focus-within) { opacity: 0.4; filter: blur(1.5px); }
@@ -128,7 +136,7 @@ a:hover { text-decoration-thickness: 2px; }
   .portaal { display: grid; grid-template-columns: 2fr 3fr; }
   .portaal__kop { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
   .portaal__binnen { max-width: none; margin: 0; padding: clamp(1.5rem, 5vh, 4rem) 3.5vw; }
-  .portaal__ingangen { width: 100%; max-width: 56rem; margin-left: 0; min-height: 100vh; align-content: center; gap: clamp(0.75rem, 2.5vh, 2rem); padding: 1rem 2.5rem; }
+  .portaal__ingangen { width: 100%; max-width: 56rem; margin-left: 0; min-height: 100vh; align-content: center; gap: clamp(0.75rem, 2.5vh, 2rem); padding: 4.5rem 2.5rem 1rem; /* boven: plek voor de beheerknop */ }
 }
 /* Buddy vult de ruimte die onder de introductie overblijft. */
 @media (min-width: 1160px) {
@@ -138,6 +146,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Lage laptopschermen: iets compacter. */
 @media (min-width: 1160px) and (max-height: 680px) {
+  .beheerknop { top: 0.5rem; min-height: 36px; padding-block: 0.3rem; }
+  .portaal__ingangen { padding-block: 3.25rem 0.5rem; }
   .portaal__logo { height: 3rem; margin-bottom: 1.25rem; }
   .portaal h1 { font-size: 2rem; }
   .portaal__ondertitel { font-size: 1.125rem; }
