@@ -8,7 +8,7 @@
  * sites op dit domein.
  */
 import { RUBRIEK, SOORT, STATUS, el } from "./keuzes.js";
-import { JAAR, KOLOMMEN, KWARTALEN, hoortBij, naamVan, openbaar, rij } from "./kpi.js";
+import { JAAR, KOLOMMEN, KWARTALEN, hoortBij, naamVan, openbaar, optelsom, procent, getal, rij, zonderKwartaal } from "./kpi.js";
 import { toonDashboard } from "./dashboard.js";
 
 const API = "https://api.github.com/repos/digitaleontwikkeling-ijk/";
@@ -29,8 +29,9 @@ const LIJSTEN = {
       { id: "eigenaar_business", label: "Eigenaar vanuit de businessteams" },
       { id: "eigenaar_do", label: "Verantwoordelijke vanuit team Digitale Ontwikkeling" },
       { id: "status", label: "Status", keuzes: STATUS },
+      { id: "afgerond_in", label: "Afgerond in", bij: ["status", "afgerond"], keuzes: () => ({ eerder: `Voor ${JAAR}`, ...Object.fromEntries(KWARTALEN.map((k) => [`${JAAR}-${k}`, KOLOMMEN[k]])) }) },
     ],
-    kort: (p) => `${STATUS[p.status]} · ${bereikVan(p)?.titel ?? "bereik nog kiezen"}`,
+    kort: (p) => `${STATUS[p.status]} · ${bereikVan(p)?.titel ?? "bereik nog kiezen"}${zonderKwartaal([p]).length ? " · nog invullen in welk kwartaal afgerond" : ""}`,
   },
   bereiken: {
     naam: "Bereik",
@@ -253,30 +254,53 @@ function toonCijfers({ project, kpi }) {
   const groepen = project
     ? gegevens.kpis.items.filter((k) => hoortBij(k, project)).map((k) => ({
       titel: naamVan(k),
-      posten: k.posten ? [...k.posten, { id: "fte", label: "Aantal FTE", uitleg: "Het gemiddelde aantal FTE dat dit werk doet. Hiermee berekenen we het aantal verwerkingen per FTE." }] : [{ id: k.id, label: k.eenheid }],
+      posten: k.posten ? [...k.posten, { id: "fte", label: "Aantal FTE", uitleg: "Het gemiddelde aantal FTE dat dit werk doet. Hiermee berekenen we het aantal verwerkingen per FTE. Vul dit per periode in; dit wordt niet opgeteld." }] : [{ id: k.id, label: k.eenheid }],
     }))
     : [{ titel: naamVan(kpi), posten: [{ id: kpi.id, label: kpi.eenheid }] }];
-  // Afgeronde projecten worden vanzelf geteld; daar vul je alleen de nulmeting en het doel in.
+  // Afgeronde projecten worden vanzelf per kwartaal geteld; daar vul je alleen de nulmeting en het doel in.
   const kolommen = kpi?.meting === "afgerond" ? ["nulmeting", "doel"] : Object.keys(KOLOMMEN);
   const posten = groepen.flatMap((g) => g.posten);
   huidigCijfers = { project: project?.id, naam: project?.titel ?? kpi.titel, posten, kolommen, terug };
   meld("");
   $("cijfers-kop").textContent = project ? `Cijfers van ${project.titel}` : "Cijfers voor heel IJK";
   $("cijfers-uitleg").textContent = project
-    ? `Bereik: ${project.bereikNaam ?? "nog niet gekozen"}. Laat leeg wat je nog niet weet.`
-    : "Laat leeg wat je nog niet weet.";
+    ? `Bereik: ${project.bereikNaam ?? "nog niet gekozen"}. Vul per kwartaal alleen in wat er in dat kwartaal bij kwam. De kwartalen worden opgeteld.`
+    : kpi.meting === "afgerond" ? "De kwartalen tellen vanzelf: bij een project met de status Afgerond kies je in welk kwartaal het klaar was." : "Vul per kwartaal alleen in wat er in dat kwartaal bij kwam. De kwartalen worden opgeteld.";
   $("cijfers-velden").replaceChildren(...groepen.map((g) => el("section", { className: "cijfers__kpi" }, el("h3", { textContent: g.titel }), ...g.posten.map((post) => {
     const oud = rij(gegevens.cijfers.items, project?.id, post.id);
     return el("fieldset", {}, el("legend", { textContent: post.label[0].toUpperCase() + post.label.slice(1) }), ...(post.uitleg ? [el("p", { className: "veld__uitleg", textContent: post.uitleg })] : []),
       el("div", { className: "cijfers__rij" }, ...kolommen.map((k) => {
         const id = `${post.id}.${k}`;
         return el("div", { className: "veld" }, el("label", { htmlFor: id, textContent: KOLOMMEN[k] }), el("input", { id, name: id, type: "number", min: 0, step: "any", value: oud[k] ?? "" }));
-      })));
+      })),
+      ...(post.id === "fte" || !kolommen.includes("q1") ? [] : [el("p", { className: "cijfers__totaal", id: `${post.id}.totaal` })]));
   }))));
+  toonTotalen();
   $("cijfers-vrij").hidden = !project;
   $("vrijgegeven").checked = Boolean(project && gegevens.cijfers.items.some((r) => r.jaar === JAAR && r.project === project.id && r.vrijgegeven));
   toonScherm(null, "cijfers");
   $("cijfers-kop").focus();
+}
+
+/** Telt mee terwijl je typt: de optelsom van de kwartalen en hoe die zich verhoudt tot het doel. */
+function toonTotalen() {
+  for (const { id } of huidigCijfers.posten) {
+    const regel = $(`${id}.totaal`);
+    if (!regel) continue;
+    const r = Object.fromEntries(huidigCijfers.kolommen.map((k) => [k, $(`${id}.${k}`).value]).filter(([, v]) => v !== "").map(([k, v]) => [k, Number(v)]));
+    const totaal = optelsom(r);
+    const deel = procent(totaal, r.doel);
+    regel.textContent = `Totaal ${JAAR}: ${totaal === undefined ? "nog niets ingevuld" : getal(totaal)}${deel === undefined ? "" : ` · ${deel}% van het doel van ${getal(r.doel)}`}`;
+  }
+}
+
+/** Een veld met `bij` hoort alleen bij een bepaalde keuze in een ander veld, zoals "Afgerond in" bij de status Afgerond. */
+function toonBij(velden) {
+  for (const { id, bij } of velden.filter((v) => v.bij)) {
+    const toon = $(bij[0]).value === bij[1];
+    $(id).closest(".veld").hidden = !toon;
+    $(id).disabled = !toon; // dan gaat het niet mee bij het opslaan en is het niet verplicht
+  }
 }
 
 function veld({ id, label, lang, keuzes, type, vrij, beeld, vink }, item) {
@@ -321,6 +345,7 @@ function toonFormulier(lijst, item = {}) {
   nieuwBeeld = null;
   meld("");
   $("velden").replaceChildren(...LIJSTEN[lijst].velden.map((v) => veld(v, item)));
+  toonBij(LIJSTEN[lijst].velden);
   $("bewerken-kop").textContent = item.id ? `${LIJSTEN[lijst].naam} wijzigen` : LIJSTEN[lijst].nieuw;
   toonScherm(null, "bewerken");
   $("bewerken-kop").focus();
@@ -358,7 +383,7 @@ formulier.addEventListener("submit", (e) => {
   e.preventDefault();
   const { lijst, id } = huidig;
   const velden = Object.fromEntries([...new FormData(formulier)].map(([k, v]) => [k, v.trim()]));
-  const leeg = LIJSTEN[lijst].velden.find((v) => !v.vrij && !velden[v.id])?.id;
+  const leeg = LIJSTEN[lijst].velden.find((v) => !v.vrij && !$(v.id).disabled && !velden[v.id])?.id;
   if (leeg) {
     meld("Vul alle verplichte velden in.", true);
     return $(leeg).focus();
@@ -380,6 +405,9 @@ formulier.addEventListener("submit", (e) => {
     meld(`Opgeslagen. Over ongeveer een minuut staat het op de site.${extra}`);
   });
 });
+
+$("cijfers").addEventListener("input", toonTotalen);
+formulier.addEventListener("change", () => toonBij(LIJSTEN[huidig.lijst].velden));
 
 $("cijfers").addEventListener("submit", (e) => {
   e.preventDefault();

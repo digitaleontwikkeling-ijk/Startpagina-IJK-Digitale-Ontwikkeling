@@ -36,7 +36,7 @@ export function grafiek(titel, reeks, { nulmeting, doel, eenheid }) {
     svg("text", { x: anker === "end" ? B - R : L + 24, y: y(v) - 4, "text-anchor": anker, class: "grafiek__naam" }, naam),
   ]);
   const punten = reeks.map((p) => svg("circle", { cx: x(p), cy: y(p.waarde), r: 4, class: p.gemeten < p.verwacht ? "grafiek__punt grafiek__punt--deel" : "grafiek__punt" }));
-  const tekst = (p) => `${periodeNaam(p.periode)}: ${getal(p.waarde, eenheid)}${p.gemeten < p.verwacht ? ` (${p.gemeten} van ${p.verwacht} projecten gemeten)` : ""}`;
+  const tekst = (p) => `Tot en met ${periodeNaam(p.periode)}: ${getal(p.waarde, eenheid)}${p.gemeten < p.verwacht ? ` (${p.gemeten} van ${p.verwacht} projecten gemeten)` : ""}`;
   const beeld = svg("svg", { viewBox: `0 0 ${B} ${H}`, class: "grafiek", role: "img", "aria-label": `Grafiek ${titel}. ${reeks.map(tekst).join("; ")}` },
     ...as.flatMap((v) => [svg("line", { x1: L, x2: B - R, y1: y(v), y2: y(v), class: "grafiek__raster" }), svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, kort(v))]),
     ...hulplijn(nulmeting, "nulmeting", "grafiek__nul", "start"),

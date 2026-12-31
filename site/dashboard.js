@@ -1,10 +1,10 @@
 /** Het KPI-overzicht: alleen binnen het beheer, want de gegevens zijn besloten. */
 import { NIVEAU, STATUS, el } from "./keuzes.js";
-import { JAAR, KOLOMMEN, getal, hoortBij, naamVan, perPost, stand } from "./kpi.js";
+import { JAAR, KOLOMMEN, getal, hoortBij, naamVan, perPost, stand, zonderKwartaal } from "./kpi.js";
 import { grafiek } from "./grafiek.js";
 
 const UITLEG = {
-  afgerond: "Telt vanzelf mee: alle projecten met de status Afgerond",
+  afgerond: "Telt vanzelf: afgeronde projecten, per kwartaal",
   projecten: "Optelsom van alle projecten",
   los: "IJK-breed, los van projecten",
   per_fte: "Alleen projecten voor Outsourcing",
@@ -12,44 +12,50 @@ const UITLEG = {
 let bereik = ""; // het gekozen filter
 
 const mist = (tekst) => el("span", { className: "mist", textContent: tekst });
-const deel = ({ gemeten, verwacht }) => (gemeten < verwacht ? ` (ingevuld bij ${gemeten} van ${verwacht} projecten)` : "");
-const feit = (kol, eenheid) => (kol.waarde === undefined ? mist("Nog niet ingevuld") : getal(kol.waarde, eenheid) + deel(kol));
+const deel = ({ gemeten, verwacht }) => (gemeten < verwacht ? ` (${gemeten} van ${verwacht} projecten)` : "");
+const feit = (kol) => (kol.waarde === undefined ? "–" : getal(kol.waarde) + deel(kol));
 const knop = (tekst, naam, onclick) => {
   const k = el("button", { type: "button", className: "knop knop--licht", textContent: tekst, onclick });
   k.setAttribute("aria-label", `${tekst}: ${naam}`);
   return k;
 };
 
+/** "115% van het doel", met een vinkje als het doel is gehaald. */
+const oordeel = (procent) => (procent === undefined ? "" : `${procent >= 100 ? "✓ Doel behaald: " : ""}${procent}% van het doel`);
+
 function kaart(kpi, { projecten, cijfers }, invullen) {
   const s = stand(kpi, projecten, cijfers);
   const eigen = kpi.meting === "afgerond" || kpi.meting === "los"; // nulmeting en doel gelden voor heel IJK
-  const laatste = s.reeks.at(-1);
-  // Pas een oordeel als het doel van alle projecten bekend is; anders vergelijk je met een half doel.
-  const compleet = s.waarde !== undefined && s.doel.waarde > 0 && !(s.doel.gemeten < s.doel.verwacht) && !(eigen && bereik);
+  const alleenKwartalen = eigen && bereik;
+  const open = kpi.meting === "afgerond" ? zonderKwartaal(projecten) : [];
+  const rijen = Object.keys(KOLOMMEN).filter((k) => !alleenKwartalen || k.startsWith("q")).map((k) => [KOLOMMEN[k], feit(s.kolommen[k])]);
+  // Zoals je het leest: nulmeting, de vier kwartalen, het totaal en dan het doel.
+  if (!alleenKwartalen) rijen.push(...rijen.splice(1, 1));
+  rijen.splice(alleenKwartalen ? rijen.length : -1, 0, [`Totaal ${JAAR}`, el("strong", {}, s.waarde === undefined ? "–" : getal(s.waarde))]);
   return el("li", {},
     el("h3", { textContent: naamVan(kpi) }),
     el("p", { className: "kpi__bereik", textContent: `${NIVEAU[kpi.niveau]} · ${UITLEG[kpi.meting]}` }),
     el("p", { className: "kpi__waarde" }, s.waarde === undefined ? mist("Nog geen cijfers") : getal(s.waarde, kpi.eenheid)),
-    ...(laatste ? [el("p", { className: "kpi__bereik", textContent: `${JAAR}, tot en met het ${laatste.k[1]}e kwartaal${deel(laatste)}` })] : []),
-    ...(s.ontbreekt.length ? [el("p", { className: "kpi__bereik" }, mist(`Nog niet ingevuld: ${s.ontbreekt.map((k) => KOLOMMEN[k]).join(", ")}`))] : []),
-    ...(compleet ? [el("span", { className: "voorbeeld", textContent: s.waarde >= s.doel.waarde ? "✓ Doel behaald" : `${Math.floor((s.waarde / s.doel.waarde) * 100)}% van het doel` })] : []),
-    ...(eigen && bereik ? [] : [el("dl", {}, ...["nulmeting", "doel"].flatMap((k) => [el("dt", { textContent: KOLOMMEN[k] }), el("dd", {}, feit(s[k], kpi.eenheid))]))]),
-    ...(laatste ? [
-      grafiek(kpi.titel, s.reeks.map((p) => ({ ...p, periode: `${JAAR}-Q${p.k[1]}` })), { nulmeting: s.nulmeting.waarde, doel: s.doel.waarde, eenheid: kpi.eenheid }),
-      el("details", {}, el("summary", { textContent: "Cijfers per kwartaal" }), el("ul", {}, ...s.reeks.map((p) => el("li", { textContent: `${KOLOMMEN[p.k]}: ${getal(p.los, kpi.eenheid)}${deel(p)}` })))),
-    ] : []),
-    ...(kpi.posten ? [el("details", {}, el("summary", { textContent: "Per soort verwerking" }), el("ul", {}, ...perPost(kpi, projecten, cijfers).map((p) => el("li", {},
-      `${p.label}: `, ...[["nulmeting", p.nulmeting], ["doel", p.doel], [`${JAAR} tot nu toe`, p.waarde]].map(([naam, v], i) => `${i ? ", " : ""}${naam} ${v === undefined ? "–" : getal(v)}`)))))] : []),
+    ...(!alleenKwartalen && s.procent !== undefined ? [el("span", { className: "voorbeeld", textContent: oordeel(s.procent) })] : []),
+    ...(!alleenKwartalen && s.waarde !== undefined && s.zonderDoel ? [el("p", { className: "kpi__bereik" }, mist(eigen ? "Vul het doel in om te kunnen vergelijken." : "Niet overal waar een resultaat staat, is ook een doel ingevuld. Daarom vergelijken we het totaal nog niet met het doel."))] : []),
+    ...(open.length ? [el("p", { className: "kpi__bereik" }, mist(`Telt nog niet mee, want het kwartaal ontbreekt: ${open.map((p) => p.titel).join(", ")}. Vul dit in bij Projecten, onder Wijzigen.`))] : []),
+    el("dl", {}, ...rijen.flatMap(([naam, waarde]) => [el("dt", { textContent: naam }), el("dd", {}, waarde)])),
+    ...(s.fte ? [el("p", {}, "Per FTE: ", s.fte.waarde === undefined ? mist(s.waarde === undefined ? "nog niet ingevuld" : "vul bij het project per kwartaal ook het aantal FTE in")
+      : [["nulmeting", s.fte.nulmeting], ["totaal", s.fte.waarde], ["doel", s.fte.doel]].filter(([, v]) => v !== undefined).map(([naam, v]) => `${naam} ${getal(v)}`).join(", "))] : []),
+    ...(s.reeks.length ? [grafiek(kpi.titel, s.reeks.map((p) => ({ ...p, periode: `${JAAR}-Q${p.k[1]}` })), alleenKwartalen ? { eenheid: kpi.eenheid } : { nulmeting: s.kolommen.nulmeting.waarde, doel: s.kolommen.doel.waarde, eenheid: kpi.eenheid })] : []),
+    ...(kpi.posten ? [el("details", {}, el("summary", { textContent: "Per soort verwerking" }), el("ul", {}, ...perPost(kpi, projecten, cijfers).map((p) => el("li", {}, `${p.label}: `, samenvatting(p)))))] : []),
     ...(eigen && !bereik ? [knop("Invullen", kpi.titel, () => invullen({ kpi }))] : []),
   );
 }
 
+/** In één regel: nulmeting, totaal en doel. */
+function samenvatting(s) {
+  const delen = [["nulmeting", s.kolommen.nulmeting.waarde], [`totaal ${JAAR}`, s.waarde], ["doel", s.kolommen.doel.waarde]].filter(([, v]) => v !== undefined).map(([naam, v]) => `${naam} ${getal(v)}`);
+  return delen.length ? delen.join(", ") + (s.procent === undefined ? "" : ` (${oordeel(s.procent)})`) : mist("nog niet ingevuld");
+}
+
 function projectRegel(project, { kpis, cijfers }, invullen) {
-  const regels = kpis.filter((k) => hoortBij(k, project)).map((kpi) => {
-    const s = stand(kpi, [project], cijfers);
-    const delen = [["nulmeting", s.nulmeting.waarde], ["doel", s.doel.waarde], [`${JAAR} tot nu toe`, s.waarde]].filter(([, v]) => v !== undefined).map(([naam, v]) => `${naam} ${getal(v)}`);
-    return el("li", {}, `${naamVan(kpi)}: `, delen.length ? delen.join(", ") : mist("nog niet ingevuld"));
-  });
+  const regels = kpis.filter((k) => hoortBij(k, project)).map((kpi) => el("li", {}, `${naamVan(kpi)}: `, samenvatting(stand(kpi, [project], cijfers))));
   return el("li", {},
     el("div", {}, el("strong", { textContent: project.titel }), el("br"), `${project.bereikNaam ?? "Bereik nog kiezen"} · ${STATUS[project.status]}`, el("ul", {}, ...regels)),
     el("div", { className: "knoppen" }, knop("Cijfers invullen", project.titel, () => invullen({ project }))));

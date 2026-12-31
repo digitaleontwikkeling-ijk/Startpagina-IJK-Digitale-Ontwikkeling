@@ -290,3 +290,4 @@ button.knop { cursor: pointer; }
 .resultaten { margin-top: 1.25rem; }
 .resultaten h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 .overzicht .mist { overflow-wrap: normal; }
+.cijfers__totaal { font-weight: 600; margin-bottom: 0.5rem; }
