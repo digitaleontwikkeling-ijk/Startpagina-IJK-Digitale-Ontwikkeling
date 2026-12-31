@@ -18,6 +18,9 @@ export const KOLOMMEN = { nulmeting: `Nulmeting ${JAAR - 1}`, doel: `Doel ${JAAR
 
 export const getal = (waarde, eenheid = "") => `${waarde.toLocaleString("nl-NL", { maximumFractionDigits: 2 })} ${eenheid}`.trim();
 
+/** De naam met het vaste nummer, voor in het beheer. */
+export const naamVan = (kpi) => `${kpi.nummer}. ${kpi.titel}`;
+
 export const rij = (cijfers, project, post) => cijfers.find((r) => r.jaar === JAAR && r.project === project && r.post === post) ?? {};
 
 /** Hoort deze KPI bij dit project? Dat volgt uit het bereik; koppelen is niet nodig. */

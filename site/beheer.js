@@ -8,7 +8,7 @@
  * sites op dit domein.
  */
 import { BEREIK, RUBRIEK, SOORT, STATUS, el } from "./keuzes.js";
-import { JAAR, KOLOMMEN, KWARTALEN, hoortBij, openbaar, rij } from "./kpi.js";
+import { JAAR, KOLOMMEN, KWARTALEN, hoortBij, naamVan, openbaar, rij } from "./kpi.js";
 import { toonDashboard } from "./dashboard.js";
 
 const API = "https://api.github.com/repos/digitaleontwikkeling-ijk/";
@@ -232,10 +232,10 @@ function toonCijfers({ project, kpi }) {
   const terug = $("tab-projecten").hidden ? "kpis" : "projecten";
   const groepen = project
     ? gegevens.kpis.items.filter((k) => hoortBij(k, project)).map((k) => ({
-      titel: k.titel,
+      titel: naamVan(k),
       posten: k.posten ? [...k.posten, { id: "fte", label: "Aantal FTE", uitleg: "Het gemiddelde aantal FTE dat dit werk doet. Hiermee berekenen we het aantal verwerkingen per FTE." }] : [{ id: k.id, label: k.eenheid }],
     }))
-    : [{ titel: kpi.titel, posten: [{ id: kpi.id, label: kpi.eenheid }] }];
+    : [{ titel: naamVan(kpi), posten: [{ id: kpi.id, label: kpi.eenheid }] }];
   // Afgeronde projecten worden vanzelf geteld; daar vul je alleen de nulmeting en het doel in.
   const kolommen = kpi?.meting === "afgerond" ? ["nulmeting", "doel"] : Object.keys(KOLOMMEN);
   const posten = groepen.flatMap((g) => g.posten);

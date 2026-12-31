@@ -1,6 +1,6 @@
 /** Het KPI-overzicht: alleen binnen het beheer, want de gegevens zijn besloten. */
 import { BEREIK, NIVEAU, STATUS, el } from "./keuzes.js";
-import { JAAR, KOLOMMEN, getal, hoortBij, perPost, stand } from "./kpi.js";
+import { JAAR, KOLOMMEN, getal, hoortBij, naamVan, perPost, stand } from "./kpi.js";
 import { grafiek } from "./grafiek.js";
 
 const UITLEG = {
@@ -27,7 +27,7 @@ function kaart(kpi, { projecten, cijfers }, invullen) {
   // Pas een oordeel als het doel van alle projecten bekend is; anders vergelijk je met een half doel.
   const compleet = s.waarde !== undefined && s.doel.waarde > 0 && !(s.doel.gemeten < s.doel.verwacht) && !(eigen && bereik);
   return el("li", {},
-    el("h3", { textContent: kpi.titel }),
+    el("h3", { textContent: naamVan(kpi) }),
     el("p", { className: "kpi__bereik", textContent: `${NIVEAU[kpi.niveau]} · ${UITLEG[kpi.meting]}` }),
     el("p", { className: "kpi__waarde" }, s.waarde === undefined ? mist("Nog geen cijfers") : getal(s.waarde, kpi.eenheid)),
     ...(laatste ? [el("p", { className: "kpi__bereik", textContent: `${JAAR}, tot en met het ${laatste.k[1]}e kwartaal${deel(laatste)}` })] : []),
@@ -48,7 +48,7 @@ function projectRegel(project, { kpis, cijfers }, invullen) {
   const regels = kpis.filter((k) => hoortBij(k, project)).map((kpi) => {
     const s = stand(kpi, [project], cijfers);
     const delen = [["nulmeting", s.nulmeting.waarde], ["doel", s.doel.waarde], [`${JAAR} tot nu toe`, s.waarde]].filter(([, v]) => v !== undefined).map(([naam, v]) => `${naam} ${getal(v)}`);
-    return el("li", {}, `${kpi.titel}: `, delen.length ? delen.join(", ") : mist("nog niet ingevuld"));
+    return el("li", {}, `${naamVan(kpi)}: `, delen.length ? delen.join(", ") : mist("nog niet ingevuld"));
   });
   return el("li", {},
     el("div", {}, el("strong", { textContent: project.titel }), el("br"), `${BEREIK[project.bereik] ?? "Bereik nog kiezen"} · ${STATUS[project.status]}`, el("ul", {}, ...regels)),
