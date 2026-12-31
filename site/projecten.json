@@ -63,11 +63,10 @@
       "id": "voorbeeld-7",
       "titel": "Digitaal aanvragen van verlof en middelen",
       "beschrijving": "Papieren en gemailde aanvragen zijn vervangen door één digitaal formulier met automatische goedkeuring.\n\nResultaat: collega's zien direct wat de status van hun aanvraag is.",
-      "bereik": "ijk_breed",
+      "bereik": "outsourcing",
       "eigenaar_business": "Manager HR",
       "eigenaar_do": "Specialist automatisering",
-      "status": "afgerond",
-      "fictief": true
+      "status": "afgerond"
     }
   ]
 }
