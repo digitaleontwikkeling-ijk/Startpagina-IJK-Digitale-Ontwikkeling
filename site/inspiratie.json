@@ -52,6 +52,16 @@
       "beeld": "beelden/copilot.webp"
     },
     {
+      "id": "notuleren-video",
+      "rubriek": "uitleg",
+      "titel": "Video: Slim notuleren met Teams en Copilot",
+      "beschrijving": "Bekijk hoe je Teams en Copilot gebruikt om slim te notuleren.",
+      "soort": "video",
+      "link": "https://driessen.sharepoint.com/:v:/r/sites/DigitaleprogrammasprojectenPRM-AIendataleeraanbod/Gedeelde%20documenten/Instructievideos/Slim%20notuleren%20met%20Teams%20en%20Copilot.mp4?d=wca7b744de83b4b55b70fc539f0007ae2&csf=1&web=1&e=sscVxE",
+      "knoptekst": "Bekijk de video",
+      "beeld": "beelden/notuleren.webp"
+    },
+    {
       "id": "ai-trainingen",
       "rubriek": "trainingen",
       "titel": "AI-trainingen",
