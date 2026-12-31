@@ -15,7 +15,6 @@ function rijen(item, nr, kolommen, details) {
 
   const detailrij = el("tr", { id, role: "row", className: "details", hidden: true },
     el("td", { role: "cell", colSpan: kolommen.length + 2 },
-      el("p", { className: "details__tekst", textContent: item.beschrijving }),
       ...details(item),
     ),
   );
@@ -37,7 +36,7 @@ export async function laad(lijst) {
   return (await r.json())[lijst];
 }
 
-/** kolommen: [label, functie(item)]; details: functie(item) die extra elementen geeft. */
+/** kolommen: [label, functie(item)]; details: functie(item) die de elementen onder "Meer weten?" geeft. */
 export function tabel(items, { bijschrift, eersteKolom, kolommen, details }) {
   const koppen = [eersteKolom, ...kolommen.map(([label]) => label), el("span", { className: "sr-only", textContent: "Meer informatie" })];
   return el("table", { role: "table", className: "overzicht" },
