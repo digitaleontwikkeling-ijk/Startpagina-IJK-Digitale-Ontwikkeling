@@ -52,10 +52,10 @@ function perFte(kpi, projecten, cijfers, k) {
 
 /**
  * De stand van een KPI over de opgegeven projecten.
- *   kolommen   per kolom { waarde, gemeten, verwacht }; gemeten en verwacht zijn aantallen projecten
+ *   kolommen   per kolom { waarde }
+ *   gemeten    aantal projecten met een resultaat, van de `verwacht` projecten
  *   waarde     de optelsom van de kwartalen
  *   procent    de waarde als deel van het doel; alleen als alles met een resultaat ook een doel heeft, anders vergelijk je scheef
- *   reeks      de kwartalen opgeteld, voor de grafiek
  *   fte        nulmeting, doel en waarde per FTE, bij verwerkingen
  */
 export function stand(kpi, projecten, cijfers) {
@@ -64,15 +64,14 @@ export function stand(kpi, projecten, cijfers) {
   const perProject = kpi.meting === "projecten" || kpi.meting === "per_fte";
   const kolommen = Object.fromEntries(Object.keys(KOLOMMEN).map((k) => {
     const gevuld = rijen.filter((r) => r[k] !== undefined);
-    return [k, { waarde: som(gevuld.map((r) => r[k])), ...(perProject ? { gemeten: new Set(gevuld.map((r) => r.project)).size, verwacht: mee.length } : {}) }];
+    return [k, { waarde: som(gevuld.map((r) => r[k])) }];
   }));
   const metResultaat = rijen.filter((r) => optelsom(r) !== undefined);
   const waarde = som(metResultaat.map(optelsom));
-  let totaal = 0;
-  const reeks = KWARTALEN.filter((k) => kolommen[k].waarde !== undefined).map((k) => ({ ...kolommen[k], k, waarde: (totaal += kolommen[k].waarde) }));
   const fteKwartalen = kpi.meting === "per_fte" ? ingevuld(KWARTALEN.map((k) => perFte(kpi, mee, cijfers, k))) : [];
   return {
-    kolommen, waarde, reeks,
+    kolommen, waarde,
+    ...(perProject ? { gemeten: new Set(metResultaat.map((r) => r.project)).size, verwacht: mee.length } : {}),
     zonderDoel: metResultaat.some((r) => r.doel === undefined),
     procent: metResultaat.some((r) => r.doel === undefined) ? undefined : procent(waarde, kolommen.doel.waarde),
     ...(kpi.meting === "per_fte" ? { fte: { nulmeting: perFte(kpi, mee, cijfers, "nulmeting"), doel: perFte(kpi, mee, cijfers, "doel"), waarde: som(fteKwartalen) } } : {}),
@@ -96,7 +95,7 @@ export function openbaar({ kpis, projecten, cijfers }) {
     const { waarde, nulmeting } = s.fte ?? { waarde: s.waarde, nulmeting: s.kolommen.nulmeting.waarde };
     if (waarde === undefined) return [];
     return [{
-      project: p.id, titel: kpi.titel, eenheid: s.fte ? `${kpi.eenheid} per FTE` : kpi.eenheid, periode: `${JAAR}, tot en met het ${s.reeks.at(-1).k[1]}e kwartaal`, waarde: rond(waarde),
+      project: p.id, titel: kpi.titel, eenheid: s.fte ? `${kpi.eenheid} per FTE` : kpi.eenheid, periode: `${JAAR}, tot en met het ${KWARTALEN.findLast((k) => s.kolommen[k].waarde !== undefined)[1]}e kwartaal`, waarde: rond(waarde),
       ...(nulmeting === undefined ? {} : { nulmeting: rond(nulmeting), nulmeting_jaar: JAAR - 1 }),
     }];
   }));

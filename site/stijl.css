@@ -268,25 +268,28 @@ button.knop { cursor: pointer; }
 .cijfers__rij .veld { margin-bottom: 0.75rem; max-width: 12rem; }
 .cijfers__rij label { font-size: 0.875rem; font-weight: 400; }
 #cijfers .veld--vink { margin: 1.5rem 0; }
+.klein { font-size: 0.875rem; font-weight: 400; }
 .kpis { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
-.kpis > li { border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
-.kpis h3 { font-family: var(--font-titel); font-size: 1.05rem; line-height: 1.3; margin: 0; }
-.kpi__bereik { font-size: 0.875rem; margin-bottom: 0.5rem; }
-.kpi__waarde { font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin: 0.5rem 0 0.25rem; }
-.kpi__waarde .mist { font-size: 1.05rem; font-weight: 400; }
-.kpis dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0.75rem 0; }
-.kpis dd { margin: 0; }
-#dashboard summary { color: var(--water); font-weight: 600; cursor: pointer; padding: 0.5rem 0; }
-.grafiek { display: block; width: 100%; height: auto; touch-action: pan-y; }
-.grafiek text { font-size: 11px; fill: var(--tekst); }
-.grafiek__naam { paint-order: stroke; stroke: var(--wit); stroke-width: 3px; }
-.grafiek__raster { stroke: var(--rand); stroke-width: 1; opacity: 0.6; }
-.grafiek__nul, .grafiek__doel { stroke-width: 1.5; stroke-dasharray: 2 3; stroke: #6b7c84; }
-.grafiek__doel { stroke-dasharray: 6 4; stroke: var(--blad-donker); }
-.grafiek__lijn { fill: none; stroke: var(--water); stroke-width: 2; stroke-linejoin: round; }
-.grafiek__punt { fill: var(--water); stroke: var(--water); stroke-width: 2; }
-.grafiek__punt--deel { fill: var(--wit); }
-.grafiek__lees { font-size: 0.875rem; margin: 0.25rem 0 0; }
+.kpis > li { border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.25rem 1.5rem; min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.kpis p { margin: 0; }
+#dashboard .kpis h3 { font-size: 1.05rem; margin: 0; }
+.kpi__kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+/* Titels van één en twee regels: de getallen beginnen toch op dezelfde hoogte. */
+@media (min-width: 900px) { #dashboard .kpis h3 { min-height: 2.6em; } }
+.kpi__waarde { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.kpi__procent { font-weight: 600; color: var(--blad-donker); }
+.balk { height: 0.5rem; border-radius: 0.25rem; background: var(--wolk); overflow: hidden; }
+.balk__vulling { height: 100%; border-radius: inherit; background: var(--blad-donker); }
+.kwartalen { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; text-align: center; }
+.kpis .kwartalen li { margin: 0; }
+.kwartalen__vak { height: 5rem; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--rand); font-size: 0.875rem; }
+.kwartalen__staaf { width: 60%; max-width: 3rem; margin: 0 auto; background: var(--water); border-radius: 3px 3px 0 0; }
+.kpi__voet { margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.kpi__voet details { flex: 1; font-size: 0.9rem; }
+.kpi__voet details > :not(summary) { margin: 0.25rem 0 0.5rem; }
+#dashboard summary { color: var(--water); font-weight: 600; cursor: pointer; padding: 0.6rem 0; width: fit-content; }
+.projecten__cijfers li > :first-child { flex: 1 1 18rem; }
+.project__cijfers { flex: 1 1 14rem; display: flex; flex-direction: column; }
 .resultaten { margin-top: 1.25rem; }
 .resultaten h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 .overzicht .mist { overflow-wrap: normal; }

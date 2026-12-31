@@ -26,6 +26,3 @@ export function el(tag, kenmerken = {}, ...kinderen) {
   e.append(...kinderen);
   return e;
 }
-
-/* KPI's */
-export const NIVEAU = { activiteit: "Activiteit", resultaat: "Direct resultaat", impact: "Organisatie-impact" };

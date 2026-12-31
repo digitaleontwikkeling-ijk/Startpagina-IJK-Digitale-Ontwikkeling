@@ -23,7 +23,7 @@ gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je 
 `Startpagina-KPI` (`kpis.json`, `cijfers.json`). `beheer.html` leest en schrijft ze met dezelfde toegangscode. De beheerder
 van het GitHub-account maakt per persoon een toegangscode waarin ook die repository is geselecteerd; Contents: Read-only is
 genoeg om mee te kijken. Welke KPI's bij een project horen, volgt uit het bereik (`site/bereiken.json`, te beheren op het tabblad Bereik). De rekenregels en het
-meetjaar (`JAAR`) staan in `site/kpi.js`, het overzicht in `site/dashboard.js` en `site/grafiek.js`. Vrijgegeven resultaten
+meetjaar (`JAAR`) staan in `site/kpi.js`, het overzicht in `site/dashboard.js`. Vrijgegeven resultaten
 komen vanzelf in `site/resultaten.json` en zo op de projectenpagina. Wijzig dat bestand niet met de hand.
 
 **Interesse in een automatisering:** de knop "Ik heb interesse" zet een e-mail klaar aan het adres bij `INTERESSE_EMAIL` in
