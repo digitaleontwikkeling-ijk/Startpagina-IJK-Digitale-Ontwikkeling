@@ -258,8 +258,7 @@ button.knop { cursor: pointer; }
 .veld__uitleg { font-size: 0.9rem; margin: 0 0 0.35rem; }
 .veld--vink label { display: flex; gap: 0.6rem; align-items: baseline; }
 .veld--vink input { width: auto; flex: none; }
-.terugknop, .tekstknop { background: none; border: 0; padding: 0.6rem 0; font: inherit; color: var(--water); text-decoration: underline; cursor: pointer; }
-.terugknop { margin-bottom: 0.5rem; }
+.terugknop { background: none; border: 0; padding: 0.6rem 0; margin-bottom: 0.5rem; font: inherit; color: var(--water); text-decoration: underline; cursor: pointer; }
 .koppeling { border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem; }
 .koppeling h3, #dashboard h3 { font-family: var(--font-titel); font-size: 1.15rem; line-height: 1.3; margin: 0 0 0.4rem; }
 .beheer__lijst--klein { margin: 0.5rem 0 1rem; }
@@ -293,8 +292,3 @@ button.knop { cursor: pointer; }
 .resultaten { margin-top: 1.25rem; }
 .resultaten h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 .overzicht .mist { overflow-wrap: normal; }
-
-/* ---------- Projectenpagina: iedereen mag bewerken ---------- */
-.projecten__kop > p { margin: 0; max-width: 40rem; }
-.proef { font-size: 0.9rem; margin: 0.5rem 0 1rem; }
-.details .knop { margin-top: 1.25rem; }
