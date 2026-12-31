@@ -9,7 +9,7 @@ IJK-huisstijl, zonder buildstap.
 | `site/projecten.html` | Projectenpagina; de gegevens staan in `site/projecten.json` |
 | `site/inspiratie.html` | Inspiratie & Kennis in vier rubrieken (tegels); de gegevens staan in `site/inspiratie.json`, de beelden in `site/beelden/` |
 | `site/oplossingen.html` | Stuurt het oude adres door naar `inspiratie.html` |
-| `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten, bereik en status |
+| `site/keuzes.js` | Vaste keuzelijsten: rubrieken, soorten en status |
 | `site/beheer.html` | Projecten, Inspiratie & Kennis en KPI's beheren, met het KPI-overzicht |
 | `site/stijl.css` | Vormgeving (IJK-huisstijl) |
 
@@ -22,7 +22,7 @@ gepubliceerd. De repository en de site zijn openbaar, dus ook alle namen die je 
 **KPI's:** de vier KPI's en alle cijfers staan **niet** in deze openbare repository, maar in de privé-repository
 `Startpagina-KPI` (`kpis.json`, `cijfers.json`). `beheer.html` leest en schrijft ze met dezelfde toegangscode. De beheerder
 van het GitHub-account maakt per persoon een toegangscode waarin ook die repository is geselecteerd; Contents: Read-only is
-genoeg om mee te kijken. Welke KPI's bij een project horen, volgt uit het bereik (`site/keuzes.js`). De rekenregels en het
+genoeg om mee te kijken. Welke KPI's bij een project horen, volgt uit het bereik (`site/bereiken.json`, te beheren op het tabblad Bereik). De rekenregels en het
 meetjaar (`JAAR`) staan in `site/kpi.js`, het overzicht in `site/dashboard.js` en `site/grafiek.js`. Vrijgegeven resultaten
 komen vanzelf in `site/resultaten.json` en zo op de projectenpagina. Wijzig dat bestand niet met de hand.
 

@@ -9,8 +9,6 @@
  *   cijfers  één platte rij per jaar, project en post, met nulmeting, doel en q1 tot en met q4. Zonder project geldt de
  *            rij voor IJK als geheel. Zo kan bijvoorbeeld Power BI de lijst later direct lezen.
  */
-import { isOutsourcing } from "./keuzes.js";
-
 /** Het jaar waarin we meten. De nulmeting is het jaar ervoor. */
 export const JAAR = 2027;
 export const KWARTALEN = ["q1", "q2", "q3", "q4"];
@@ -23,8 +21,8 @@ export const naamVan = (kpi) => `${kpi.nummer}. ${kpi.titel}`;
 
 export const rij = (cijfers, project, post) => cijfers.find((r) => r.jaar === JAAR && r.project === project && r.post === post) ?? {};
 
-/** Hoort deze KPI bij dit project? Dat volgt uit het bereik; koppelen is niet nodig. */
-export const hoortBij = (kpi, project) => kpi.meting === "projecten" || (kpi.meting === "per_fte" && isOutsourcing(project.bereik));
+/** Hoort deze KPI bij dit project? Dat volgt uit het bereik (project.outsourcing komt uit bereiken.json); koppelen is niet nodig. */
+export const hoortBij = (kpi, project) => kpi.meting === "projecten" || (kpi.meting === "per_fte" && project.outsourcing === true);
 
 const som = (waarden) => (waarden.length ? waarden.reduce((a, b) => a + b, 0) : undefined);
 const ingevuld = (waarden) => waarden.filter((v) => v !== undefined);

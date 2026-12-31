@@ -1,4 +1,4 @@
-import { BEREIK, STATUS, el } from "./keuzes.js";
+import { STATUS, el } from "./keuzes.js";
 import { getal } from "./kpi.js";
 import { laad, tabel } from "./overzicht.js";
 
@@ -16,14 +16,14 @@ function resultatenVan(project, resultaten) {
 }
 
 try {
-  const [projecten, resultaten] = await Promise.all([laad("projecten"), laad("resultaten").catch(() => [])]);
+  const [projecten, bereiken, resultaten] = await Promise.all([laad("projecten"), laad("bereiken"), laad("resultaten").catch(() => [])]);
   projecten.sort((a, b) => volgorde.indexOf(a.status) - volgorde.indexOf(b.status));
   vak.replaceChildren(projecten.length
     ? tabel(projecten, {
       bijschrift: "Overzicht van projecten",
       eersteKolom: "Project",
       kolommen: [
-        ["Bereik", (p) => BEREIK[p.bereik]],
+        ["Bereik", (p) => bereiken.find((b) => b.id === p.bereik)?.titel ?? "–"],
         ["Eigenaar business", (p) => p.eigenaar_business],
         ["Status", (p) => STATUS[p.status]],
       ],

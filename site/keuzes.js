@@ -1,12 +1,4 @@
 /** Vaste keuzes. De volgorde van de status is ook de volgorde op de projectenpagina. */
-export const BEREIK = {
-  ijk_breed: "IJK-breed",
-  outsourcing: "Afdeling Outsourcing",
-  outsourcing_publiek: "Outsourcing - Sector Publiek",
-  outsourcing_onderwijs: "Outsourcing - Sector Onderwijs",
-  outsourcing_zorg: "Outsourcing - Sector Zorg",
-};
-export const isOutsourcing = (bereik = "") => bereik.startsWith("outsourcing");
 export const STATUS = { in_behandeling: "In behandeling", niet_gestart: "Nog niet gestart", afgerond: "Afgerond" };
 export const RUBRIEK = {
   hubbi: "HubBI automatiseringsvoorbeelden",

@@ -1,0 +1,28 @@
+{
+  "bereiken": [
+    {
+      "id": "ijk_breed",
+      "titel": "IJK-breed"
+    },
+    {
+      "id": "outsourcing",
+      "titel": "Afdeling Outsourcing",
+      "outsourcing": true
+    },
+    {
+      "id": "outsourcing_publiek",
+      "titel": "Outsourcing - Sector Publiek",
+      "outsourcing": true
+    },
+    {
+      "id": "outsourcing_onderwijs",
+      "titel": "Outsourcing - Sector Onderwijs",
+      "outsourcing": true
+    },
+    {
+      "id": "outsourcing_zorg",
+      "titel": "Outsourcing - Sector Zorg",
+      "outsourcing": true
+    }
+  ]
+}

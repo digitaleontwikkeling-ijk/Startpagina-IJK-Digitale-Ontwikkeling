@@ -1,5 +1,5 @@
 /** Het KPI-overzicht: alleen binnen het beheer, want de gegevens zijn besloten. */
-import { BEREIK, NIVEAU, STATUS, el } from "./keuzes.js";
+import { NIVEAU, STATUS, el } from "./keuzes.js";
 import { JAAR, KOLOMMEN, getal, hoortBij, naamVan, perPost, stand } from "./kpi.js";
 import { grafiek } from "./grafiek.js";
 
@@ -51,14 +51,15 @@ function projectRegel(project, { kpis, cijfers }, invullen) {
     return el("li", {}, `${naamVan(kpi)}: `, delen.length ? delen.join(", ") : mist("nog niet ingevuld"));
   });
   return el("li", {},
-    el("div", {}, el("strong", { textContent: project.titel }), el("br"), `${BEREIK[project.bereik] ?? "Bereik nog kiezen"} · ${STATUS[project.status]}`, el("ul", {}, ...regels)),
+    el("div", {}, el("strong", { textContent: project.titel }), el("br"), `${project.bereikNaam ?? "Bereik nog kiezen"} · ${STATUS[project.status]}`, el("ul", {}, ...regels)),
     el("div", { className: "knoppen" }, knop("Cijfers invullen", project.titel, () => invullen({ project }))));
 }
 
 /** invullen: functie die het invulscherm opent, met { project } of { kpi }. */
 export function toonDashboard(vak, data, invullen) {
   const resultaat = el("div");
-  const keuze = el("select", { id: "filter-bereik" }, el("option", { value: "", textContent: "Alle projecten" }), ...Object.entries(BEREIK).map(([value, textContent]) => el("option", { value, textContent })));
+  const keuze = el("select", { id: "filter-bereik" }, el("option", { value: "", textContent: "Alle projecten" }), ...data.bereiken.map((b) => el("option", { value: b.id, textContent: b.titel })));
+  if (!data.bereiken.some((b) => b.id === bereik)) bereik = ""; // bijvoorbeeld net verwijderd
   keuze.value = bereik;
   const ververs = () => {
     const projecten = data.projecten.filter((p) => !bereik || p.bereik === bereik);

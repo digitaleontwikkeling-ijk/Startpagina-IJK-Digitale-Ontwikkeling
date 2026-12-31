@@ -44,6 +44,7 @@
 
       <nav id="tabs" class="knoppen tabs" aria-label="Onderdelen van het beheer" hidden>
         <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
+        <button type="button" class="knop knop--licht" data-tab="bereiken">Bereik</button>
         <button type="button" class="knop knop--licht" data-tab="inspiratie">Inspiratie &amp; Kennis</button>
         <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
       </nav>
@@ -54,6 +55,14 @@
           <button type="button" class="knop" id="nieuw-projecten">Nieuw project</button>
         </div>
         <ul id="lijst-projecten" class="beheer__lijst"></ul>
+      </section>
+      <section id="tab-bereiken" hidden>
+        <div class="beheer__kop">
+          <h2 id="kop-bereiken" tabindex="-1">Bereik</h2>
+          <button type="button" class="knop" id="nieuw-bereiken">Nieuw bereik</button>
+        </div>
+        <p>Uit deze lijst kies je bij een project het bereik.</p>
+        <ul id="lijst-bereiken" class="beheer__lijst"></ul>
       </section>
       <section id="tab-inspiratie" hidden>
         <div class="beheer__kop">

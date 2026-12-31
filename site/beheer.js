@@ -1,13 +1,13 @@
 /**
  * Beheer, rechtstreeks in GitHub:
- * - openbaar, in deze repository: projecten.json, inspiratie.json en beelden/. Na het opslaan publiceert GitHub de site.
+ * - openbaar, in deze repository: projecten.json, bereiken.json, inspiratie.json en beelden/. Na het opslaan publiceert GitHub de site.
  * - besloten, in een aparte privé-repository: kpis.json en cijfers.json (zie kpi.js).
  *   Wie daar geen leesrecht heeft, krijgt de KPI's niet te zien; GitHub bewaakt dat.
  * - resultaten.json is openbaar en wordt afgeleid uit de vrijgegeven cijfers; niemand vult het met de hand in.
  * De toegangscode staat alleen in het geheugen: localStorage en sessionStorage zijn gedeeld met andere
  * sites op dit domein.
  */
-import { BEREIK, RUBRIEK, SOORT, STATUS, el } from "./keuzes.js";
+import { RUBRIEK, SOORT, STATUS, el } from "./keuzes.js";
 import { JAAR, KOLOMMEN, KWARTALEN, hoortBij, naamVan, openbaar, rij } from "./kpi.js";
 import { toonDashboard } from "./dashboard.js";
 
@@ -25,12 +25,25 @@ const LIJSTEN = {
     velden: [
       { id: "titel", label: "Naam van het project" },
       { id: "beschrijving", label: "Beschrijving", lang: true },
-      { id: "bereik", label: "Bereik", keuzes: BEREIK },
+      { id: "bereik", label: "Bereik", keuzes: () => Object.fromEntries(gegevens.bereiken.items.map((b) => [b.id, b.titel])) },
       { id: "eigenaar_business", label: "Eigenaar vanuit de businessteams" },
       { id: "eigenaar_do", label: "Verantwoordelijke vanuit team Digitale Ontwikkeling" },
       { id: "status", label: "Status", keuzes: STATUS },
     ],
-    kort: (p) => `${STATUS[p.status]} · ${BEREIK[p.bereik] ?? "bereik nog kiezen"}`,
+    kort: (p) => `${STATUS[p.status]} · ${bereikVan(p)?.titel ?? "bereik nog kiezen"}`,
+  },
+  bereiken: {
+    naam: "Bereik",
+    nieuw: "Nieuw bereik",
+    velden: [
+      { id: "titel", label: "Naam van de afdeling of het onderdeel" },
+      { id: "outsourcing", label: "Valt onder Outsourcing. Bij projecten met dit bereik vul je dan ook de verwerkingen per FTE in.", vink: true, vrij: true },
+    ],
+    kort: (b) => {
+      const aantal = projectenMet(b).length;
+      return `${aantal} ${aantal === 1 ? "project" : "projecten"}${b.outsourcing ? " · valt onder Outsourcing" : ""}`;
+    },
+    controle: (b) => (gegevens.bereiken.items.some((x) => x.id !== b.id && x.titel.toLowerCase() === b.titel.toLowerCase()) ? `"${b.titel}" staat al in de lijst.` : ""),
   },
   inspiratie: {
     naam: "Item",
@@ -52,6 +65,11 @@ const LIJSTEN = {
   },
 };
 const KPI_LIJSTEN = ["kpis", "cijfers"];
+
+const bereikVan = (project) => gegevens.bereiken.items.find((b) => b.id === project.bereik);
+const projectenMet = (bereik) => gegevens.projecten.items.filter((p) => p.bereik === bereik.id);
+/** Het project met de gegevens van zijn bereik erbij, zoals kpi.js en dashboard.js het nodig hebben. */
+const metBereik = (project) => ({ ...project, bereikNaam: bereikVan(project)?.titel, outsourcing: bereikVan(project)?.outsourcing });
 
 let token = "";
 const gegevens = {}; // per lijst: { sha, items }
@@ -132,7 +150,7 @@ async function opslaan(lijst, items, bericht) {
 /** Zet de vrijgegeven resultaten op de openbare site, als daar iets in veranderd is. Geeft tekst voor de melding terug. */
 async function publiceerResultaten() {
   if (!kpiOpen) return "";
-  const nieuw = openbaar({ kpis: gegevens.kpis.items, projecten: gegevens.projecten.items, cijfers: gegevens.cijfers.items });
+  const nieuw = openbaar({ kpis: gegevens.kpis.items, projecten: gegevens.projecten.items.map(metBereik), cijfers: gegevens.cijfers.items });
   if (JSON.stringify(nieuw) === JSON.stringify(gegevens.resultaten.items)) return "";
   try {
     await opslaan("resultaten", nieuw, "Vrijgegeven resultaten bijgewerkt");
@@ -190,7 +208,7 @@ async function uitvoeren(actie) {
 
 /** Toont één onderdeel van het beheer en verbergt de rest. */
 function toonScherm(tab, scherm = `tab-${tab}`) {
-  for (const id of ["inloggen", "bewerken", "tab-projecten", "tab-inspiratie", "tab-kpis", "kpi-dicht", "cijfers"]) $(id).hidden = id !== scherm;
+  for (const id of ["inloggen", "bewerken", "tab-projecten", "tab-bereiken", "tab-inspiratie", "tab-kpis", "kpi-dicht", "cijfers"]) $(id).hidden = id !== scherm;
   $("tabs").hidden = scherm === "bewerken" || scherm === "cijfers";
   for (const knop of $("tabs").children) {
     if (knop.dataset.tab === tab) knop.setAttribute("aria-current", "page");
@@ -205,7 +223,9 @@ function toonTab(tab = "projecten") {
   }
   toonScherm(tab);
   if (tab === "kpis") {
-    toonDashboard($("dashboard"), Object.fromEntries(["projecten", ...KPI_LIJSTEN].map((l) => [l, gegevens[l].items])), toonCijfers);
+    toonDashboard($("dashboard"), {
+      projecten: gegevens.projecten.items.map(metBereik), bereiken: gegevens.bereiken.items, kpis: gegevens.kpis.items, cijfers: gegevens.cijfers.items,
+    }, toonCijfers);
   } else {
     const { items } = gegevens[tab];
     $(`lijst-${tab}`).replaceChildren(...(items.length ? [...items].sort(LIJSTEN[tab].volgorde ?? (() => 0)).map((i) => regel(tab, i)) : [el("li", { textContent: "Hier staat nog niets." })]));
@@ -222,7 +242,7 @@ function knop(tekst, naam, onclick) {
 function regel(lijst, item) {
   return el("li", {}, el("div", {}, el("strong", { textContent: item.titel }), el("br"), LIJSTEN[lijst].kort(item)),
     el("div", { className: "knoppen" },
-      ...(lijst === "projecten" && kpiOpen ? [knop("Cijfers invullen", item.titel, () => toonCijfers({ project: item }))] : []),
+      ...(lijst === "projecten" && kpiOpen ? [knop("Cijfers invullen", item.titel, () => toonCijfers({ project: metBereik(item) }))] : []),
       knop("Wijzigen", item.titel, () => toonFormulier(lijst, item)),
       knop("Verwijderen", item.titel, () => verwijder(lijst, item))));
 }
@@ -243,7 +263,7 @@ function toonCijfers({ project, kpi }) {
   meld("");
   $("cijfers-kop").textContent = project ? `Cijfers van ${project.titel}` : "Cijfers voor heel IJK";
   $("cijfers-uitleg").textContent = project
-    ? `Bereik: ${BEREIK[project.bereik] ?? "nog niet gekozen"}. Laat leeg wat je nog niet weet.`
+    ? `Bereik: ${project.bereikNaam ?? "nog niet gekozen"}. Laat leeg wat je nog niet weet.`
     : "Laat leeg wat je nog niet weet.";
   $("cijfers-velden").replaceChildren(...groepen.map((g) => el("section", { className: "cijfers__kpi" }, el("h3", { textContent: g.titel }), ...g.posten.map((post) => {
     const oud = rij(gegevens.cijfers.items, project?.id, post.id);
@@ -259,10 +279,12 @@ function toonCijfers({ project, kpi }) {
   $("cijfers-kop").focus();
 }
 
-function veld({ id, label, lang, keuzes, type, vrij, beeld }, item) {
+function veld({ id, label, lang, keuzes, type, vrij, beeld, vink }, item) {
   if (beeld) return beeldveld(id, label, item[id]);
-  const invoer = keuzes
-    ? el("select", {}, el("option", { value: "", textContent: "Maak een keuze" }), ...Object.entries(keuzes).map(([value, textContent]) => el("option", { value, textContent })))
+  if (vink) return el("div", { className: "veld veld--vink" }, el("label", {}, el("input", { id, name: id, type: "checkbox", checked: Boolean(item[id]) }), ` ${label}`));
+  const opties = typeof keuzes === "function" ? keuzes() : keuzes;
+  const invoer = opties
+    ? el("select", {}, el("option", { value: "", textContent: "Maak een keuze" }), ...Object.entries(opties).map(([value, textContent]) => el("option", { value, textContent })))
     : lang
       ? el("textarea", { rows: 6 })
       : el("input", { type: type ?? "text", maxLength: type === "url" ? 2000 : 120 });
@@ -305,6 +327,9 @@ function toonFormulier(lijst, item = {}) {
 }
 
 function verwijder(lijst, item) {
+  if (lijst === "bereiken" && projectenMet(item).length) {
+    return meld(`"${item.titel}" is nog in gebruik bij: ${projectenMet(item).map((p) => p.titel).join(", ")}. Geef die projecten eerst een ander bereik.`, true);
+  }
   const metCijfers = lijst === "projecten" && kpiOpen && gegevens.cijfers.items.some((r) => r.project === item.id);
   if (!confirm(`Weet je zeker dat je "${item.titel}" wilt verwijderen?${metCijfers ? " De ingevulde cijfers van dit project gaan ook weg." : ""}`)) return;
   uitvoeren(async () => {
@@ -322,7 +347,7 @@ $("inloggen").addEventListener("submit", (e) => {
   e.preventDefault();
   uitvoeren(async () => {
     token = $("token").value.trim();
-    await Promise.all(["projecten", "inspiratie", "resultaten"].map(laden).concat(ladenKpi()));
+    await Promise.all(["projecten", "bereiken", "inspiratie", "resultaten"].map(laden).concat(ladenKpi()));
     $("token").value = "";
     meld("");
     toonTab();
@@ -344,9 +369,12 @@ formulier.addEventListener("submit", (e) => {
     if (nieuwBeeld) velden.beeld = await uploadBeeld(velden.titel);
     else if (oudBeeld && !$("beeld-weg")?.checked) velden.beeld = oudBeeld;
     const item = { id: id ?? crypto.randomUUID(), ...Object.fromEntries(Object.entries(velden).filter(([, v]) => v)) };
-    await opslaan(lijst, id ? items.map((x) => (x.id === id ? item : x)) : [item, ...items], `${LIJSTEN[lijst].naam} ${id ? "gewijzigd" : "toegevoegd"}: ${item.titel}`);
+    for (const v of LIJSTEN[lijst].velden) if (v.vink && item[v.id]) item[v.id] = true;
+    const fout = LIJSTEN[lijst].controle?.(item);
+    if (fout) throw new Error(fout);
+    await opslaan(lijst, id ? items.map((x) => (x.id === id ? item : x)) : lijst === "bereiken" ? [...items, item] : [item, ...items], `${LIJSTEN[lijst].naam} ${id ? "gewijzigd" : "toegevoegd"}: ${item.titel}`);
     // Een ander bereik kan betekenen dat er een KPI bij komt of wegvalt.
-    if (lijst === "projecten") await publiceerResultaten();
+    if (lijst !== "inspiratie") await publiceerResultaten();
     const extra = oudBeeld === item.beeld ? "" : await ruimBeeldOp(oudBeeld);
     toonTab(lijst);
     meld(`Opgeslagen. Over ongeveer een minuut staat het op de site.${extra}`);
@@ -376,7 +404,7 @@ $("cijfers").addEventListener("submit", (e) => {
   });
 });
 
-for (const lijst of ["projecten", "inspiratie"]) $(`nieuw-${lijst}`).addEventListener("click", () => toonFormulier(lijst));
+for (const lijst of ["projecten", "bereiken", "inspiratie"]) $(`nieuw-${lijst}`).addEventListener("click", () => toonFormulier(lijst));
 for (const k of $("tabs").children) k.addEventListener("click", () => {
   meld("");
   toonTab(k.dataset.tab);
