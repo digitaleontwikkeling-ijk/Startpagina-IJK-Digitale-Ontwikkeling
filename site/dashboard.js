@@ -54,10 +54,11 @@ function kaart(kpi, data, invullen) {
   const open = kpi.meting === "afgerond" ? zonderKwartaal(data.projecten).length : 0;
   return el("li", {},
     el("h4", { textContent: naamVan(kpi) }),
-    el("div", { className: "kpi__kop" },
-      el("p", { className: "kpi__waarde" }, ofStreep(s.waarde), " ", el("span", { className: "klein", textContent: kpi.eenheid })),
-      ...(metDoel && s.procent !== undefined ? [el("p", { className: "kpi__procent", textContent: `${s.procent >= 100 ? "✓ " : ""}${s.procent}% van doel` })] : [])),
-    ...(metDoel ? [...(s.waarde !== undefined && s.procent === undefined ? [] : [balk(s.procent)]), el("div", { className: "kpi__kop klein" }, el("span", { textContent: `${KOLOMMEN.nulmeting}: ${ofStreep(s.kolommen.nulmeting.waarde)}` }), el("span", { textContent: `${KOLOMMEN.doel}: ${ofStreep(s.kolommen.doel.waarde)}` }))] : []),
+    el("div", {},
+      el("div", { className: "kpi__kop" },
+        el("p", { className: "kpi__waarde" }, ofStreep(s.waarde), " ", el("span", { className: "klein", textContent: kpi.eenheid })),
+        ...(metDoel && s.procent !== undefined ? [el("p", { className: "kpi__procent", textContent: `${s.procent >= 100 ? "✓ " : ""}${s.procent}% van doel` })] : [])),
+      ...(metDoel ? [...(s.waarde !== undefined && s.procent === undefined ? [] : [balk(s.procent)]), el("div", { className: "kpi__kop klein" }, el("span", { textContent: `${KOLOMMEN.nulmeting}: ${ofStreep(s.kolommen.nulmeting.waarde)}` }), el("span", { textContent: `${KOLOMMEN.doel}: ${ofStreep(s.kolommen.doel.waarde)}` }))] : [])),
     kwartalen(s.kolommen),
     ...(open ? [alinea(`${open} ${open === 1 ? "afgerond project" : "afgeronde projecten"} nog zonder kwartaal`, "mist klein")] : []),
     el("div", { className: "kpi__voet" }, details(kpi, s, data), ...(eigen && !bereik ? [knop("Invullen", kpi.titel, () => invullen({ kpi }))] : [])));

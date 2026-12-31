@@ -42,21 +42,27 @@
         </details>
       </form>
 
-      <nav id="tabs" class="tabs" aria-label="Onderdelen van het beheer" hidden>
-        <div role="group" aria-labelledby="groep-projecten">
-          <p id="groep-projecten">Projecten en KPI's</p>
-          <div class="knoppen">
-            <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
-            <button type="button" class="knop knop--licht" data-tab="bereiken">Bereik</button>
-            <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
-          </div>
-        </div>
-        <div role="group" aria-labelledby="groep-communicatie">
-          <p id="groep-communicatie">Communicatie</p>
-          <div class="knoppen">
-            <button type="button" class="knop knop--licht" data-tab="inspiratie">Inspiratie &amp; Kennis</button>
-          </div>
-        </div>
+      <section id="tab-start" hidden>
+        <h2 id="kop-start" tabindex="-1">Wat wil je beheren?</h2>
+        <ul class="tegels startblokken">
+          <li>
+            <h3>Projecten</h3>
+            <p>Projecten, bereik en KPI's bijhouden.</p>
+            <button type="button" class="knop" data-open="projecten">Naar Projecten</button>
+          </li>
+          <li>
+            <h3>Inspiratie &amp; Kennis</h3>
+            <p>Berichten toevoegen, wijzigen of verwijderen.</p>
+            <button type="button" class="knop" data-open="inspiratie">Naar Inspiratie &amp; Kennis</button>
+          </li>
+        </ul>
+      </section>
+
+      <button type="button" id="naar-start" class="terugknop" hidden><span aria-hidden="true">←</span> Beheeroverzicht</button>
+      <nav id="tabs" class="knoppen tabs" aria-label="Onderdelen van Projecten" hidden>
+        <button type="button" class="knop knop--licht" data-tab="projecten">Projecten</button>
+        <button type="button" class="knop knop--licht" data-tab="bereiken">Bereik</button>
+        <button type="button" class="knop knop--licht" data-tab="kpis">KPI's</button>
       </nav>
 
       <section id="tab-projecten" hidden>

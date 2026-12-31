@@ -209,15 +209,17 @@ async function uitvoeren(actie) {
 
 /** Toont één onderdeel van het beheer en verbergt de rest. */
 function toonScherm(tab, scherm = `tab-${tab}`) {
-  for (const id of ["inloggen", "bewerken", "tab-projecten", "tab-bereiken", "tab-inspiratie", "tab-kpis", "kpi-dicht", "cijfers"]) $(id).hidden = id !== scherm;
-  $("tabs").hidden = scherm === "bewerken" || scherm === "cijfers";
-  for (const knop of $("tabs").querySelectorAll("[data-tab]")) {
+  for (const id of ["inloggen", "bewerken", "tab-start", "tab-projecten", "tab-bereiken", "tab-inspiratie", "tab-kpis", "kpi-dicht", "cijfers"]) $(id).hidden = id !== scherm;
+  $("naar-start").hidden = !tab || tab === "start";
+  $("tabs").hidden = !tab || tab === "start" || tab === "inspiratie"; // de tabbladen horen bij Projecten
+  for (const knop of $("tabs").children) {
     if (knop.dataset.tab === tab) knop.setAttribute("aria-current", "page");
     else knop.removeAttribute("aria-current");
   }
 }
 
-function toonTab(tab = "projecten") {
+/** Na het inloggen begin je op "start": de keuze tussen Projecten en Inspiratie & Kennis. */
+function toonTab(tab = "start") {
   if (tab === "kpis" && !kpiOpen) {
     toonScherm(tab, "kpi-dicht");
     return $("kop-dicht").focus();
@@ -227,7 +229,7 @@ function toonTab(tab = "projecten") {
     toonDashboard($("dashboard"), {
       projecten: gegevens.projecten.items.map(metBereik), bereiken: gegevens.bereiken.items, kpis: gegevens.kpis.items, cijfers: gegevens.cijfers.items,
     }, toonCijfers);
-  } else {
+  } else if (tab !== "start") {
     const { items } = gegevens[tab];
     $(`lijst-${tab}`).replaceChildren(...(items.length ? [...items].sort(LIJSTEN[tab].volgorde ?? (() => 0)).map((i) => regel(tab, i)) : [el("li", { textContent: "Hier staat nog niets." })]));
   }
@@ -433,9 +435,9 @@ $("cijfers").addEventListener("submit", (e) => {
 });
 
 for (const lijst of ["projecten", "bereiken", "inspiratie"]) $(`nieuw-${lijst}`).addEventListener("click", () => toonFormulier(lijst));
-for (const k of $("tabs").querySelectorAll("[data-tab]")) k.addEventListener("click", () => {
+for (const k of document.querySelectorAll("[data-tab], [data-open], #naar-start")) k.addEventListener("click", () => {
   meld("");
-  toonTab(k.dataset.tab);
+  toonTab(k.dataset.tab ?? k.dataset.open);
 });
 $("annuleren").addEventListener("click", () => {
   meld("");
